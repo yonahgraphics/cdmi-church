@@ -158,3 +158,34 @@ window.CDMI_EVENTS = [
   { name: "Marrieds Retreat", by: "Marrieds Ministry", dept: "marrieds", img: "assets/img/retreat.jpg" },
   { name: "Business Clinic", by: "Career & Business", dept: "business", img: "assets/img/business.jpg" }
 ];
+
+/* Locations. Add a new branch here and it appears in the menu, the home page
+   rotator and the Locations page. Leave `times` empty if not confirmed yet. */
+window.CDMI_LOCATIONS = [
+  {
+    id: "kololo", name: "Kololo", label: "Headquarters",
+    area: "Kampala",
+    address: "Plot 3A/3 Hesketh Bell Road, Kololo, Kampala, Uganda",
+    img: "assets/img/live-lYVuG-ulbSM.jpg",
+    times: [["First service", "Sunday 8:00am to 10:00am"], ["Second service", "Sunday 10:00am to 1:00pm"]],
+    map: "CDMI Church Kololo, Hesketh Bell Road, Kampala",
+    directions: "https://www.google.com/maps/search/?api=1&query=CDMI+Church+Kololo+Hesketh+Bell+Road+Kampala"
+  },
+  {
+    id: "mulawa", name: "Mulawa", label: "Branch",
+    area: "Wakiso",
+    address: "Mulawa, Wakiso, Uganda",
+    img: "assets/img/church.jpg",
+    times: [],
+    map: "Mulawa, Uganda",
+    directions: "https://www.google.com/maps/search/?api=1&query=Mulawa+Uganda"
+  },
+  {
+    id: "online", name: "Online", label: "Live stream",
+    area: "YouTube",
+    address: "Watch every Sunday service live on the CDMI YouTube channel.",
+    img: "assets/img/yt-2GweiW5qXbk.jpg",
+    times: [["Live", "Sunday services and Lunch Hour Fellowship"]],
+    link: "https://www.youtube.com/@MichaelKimuli"
+  }
+];

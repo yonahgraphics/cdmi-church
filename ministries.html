@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ministries & Events | CDMI Church</title>
+  <meta name="description" content="The twelve ministries of CDMI Church and the events they run through the year." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="assets/img/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="assets/data.js"></script>
+</head>
+<body>
+  <script src="assets/layout.js" data-part="header"></script>
+
+  <main id="main">
+
+    <section class="pagehead">
+      <div class="wrap">
+        <p class="kicker">Ministries</p>
+        <h1 class="display">Find your place to serve.</h1>
+        <p class="lead">Twelve teams, one church. Tap a ministry to see what it does and the programmes it runs.</p>
+      </div>
+      
+    </section>
+
+    <section class="section section--flush">
+      <div class="wrap">
+        <div class="ministries" id="minGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="events">
+      <div class="wrap">
+        <div class="head head--row reveal">
+          <div>
+            <p class="kicker">Events</p>
+            <h2 class="h1">What’s on through the year.</h2>
+          </div>
+          <p class="lead lead--sm">Tap an event to see the ministry behind it.</p>
+        </div>
+        <ul class="events" id="eventList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/layout.js" data-part="footer"></script>
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer__backdrop" data-close></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <button class="drawer__close" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <img id="drawerImg" class="drawer__img" alt="" />
+      <div class="drawer__body">
+        <p class="kicker" id="drawerNum"></p>
+        <h2 id="drawerTitle" class="h2"></h2>
+        <p class="drawer__tag" id="drawerTag"></p>
+        <div id="drawerText"></div>
+        <div id="drawerProgs"></div>
+        <div class="drawer__nav">
+          <button class="btn btn--ghost btn--sm" id="drawerPrev">← Previous</button>
+          <button class="btn btn--ghost btn--sm" id="drawerNext">Next →</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <script src="main.js" defer></script>
+</body>
+</html>
