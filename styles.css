@@ -469,7 +469,8 @@ body.is-locked { overflow: hidden; }
 .footer__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: clamp(48px, 6vw, 72px); padding-top: 24px; border-top: 1px solid rgba(255,255,255,.16); font-size: 13px; }
 @media (max-width: 1000px) { .footer__cols { grid-template-columns: repeat(2, minmax(0, 280px)); } }
 @media (max-width: 760px) {
-  .footer__cols { grid-template-columns: 1fr; gap: 36px; }
+  .footer__cols { grid-template-columns: 1fr 1fr; gap: 40px 16px; }
+  .footer__cols a { font-size: 14px; overflow-wrap: anywhere; }
   .footer__bottom { justify-content: center; text-align: center; }
 }
 
