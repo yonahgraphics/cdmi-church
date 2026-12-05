@@ -178,19 +178,20 @@ window.CDMI_LOCATIONS = [
   },
   {
     id: "mulawa", name: "Mulawa", label: "Branch",
-    area: "Wakiso",
-    address: "Mulawa, Wakiso",
+    area: "Kira",
+    address: "Mulawa, Kira, near Kawuku and Bulindo Road",
     img: "assets/img/branch-mulawa.jpg",
     times: [],
-    directions: "https://www.google.com/maps/search/?api=1&query=Mulawa+Wakiso+Uganda"
+    directions: "https://www.google.com/maps/search/?api=1&query=CDMI+Church+Mulawa+Kira+Uganda"
   },
   {
     id: "namungoona", name: "Namungoona", label: "Branch",
     area: "Kampala",
-    address: "Namungoona, Kampala",
+    address: "Namungoona, Kampala (plus code 8GRV+J6J)",
     img: "assets/img/branch-namungoona.jpg",
-    times: [],
-    directions: "https://www.google.com/maps/search/?api=1&query=Namungoona+Kampala+Uganda"
+    times: [["Sunday service", "Sunday 8:00am to 10:00am"]],
+    phone: "+256 776 502 625",
+    directions: "https://www.google.com/maps/search/?api=1&query=8GRV%2BJ6J+Namungoona+Kampala"
   },
   {
     id: "online", name: "Online", label: "Live stream",

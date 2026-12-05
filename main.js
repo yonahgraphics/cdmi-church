@@ -213,6 +213,7 @@
           ${l.times && l.times.length
             ? `<dl class="loc__times">${l.times.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`
             : `<p class="muted">Service times coming soon. Call ${esc(PHONES[0] || "us")} for details.</p>`}
+          ${l.phone ? `<p class="loc__phone">Branch phone <a href="tel:${esc(l.phone.replace(/\s/g, ""))}">${esc(l.phone)}</a></p>` : ""}
           <div class="btn-row">${l.link
             ? `<a class="btn btn--dark" href="${esc(l.link)}" target="_blank" rel="noopener">Watch live</a>`
             : `<a class="btn btn--dark" href="${esc(l.directions)}" target="_blank" rel="noopener">Get directions</a>`}</div>

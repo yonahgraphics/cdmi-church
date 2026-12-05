@@ -20,7 +20,7 @@ A static site with no build step and no animation libraries. Motion is kept to s
 - **Conference dates:** `CONFERENCE` and `CONFERENCE_END` near the top of `main.js`, plus the date text in `index.html` and `assets/layout.js`. The flyer is `assets/img/prayer-conf-2026.jpg`.
 - **After editing CSS or JS:** bump the `?v=` number on `styles.css`, `main.js`, `assets/data.js` and `assets/layout.js` in every page, so browsers fetch the new files instead of an old cached copy.
 - **Sermons:** the featured video in `index.html` and `sermons.html`.
-- **Hero video:** `assets/video/hero-2.mp4` (desktop, 1280x720) and `hero-2-sm.mp4` (phones, 540x960). A 16-second loop of Ap. Kimuli preaching (CDMI YouTube) and youth camp moments (Addicted to Jesus camp videos). Keep each under about 2.5 MB, and give a replacement a new file name so browsers do not show the cached one.
+- **Hero video:** `assets/video/hero-3.mp4` (desktop, 1280x720) and `hero-3-sm.mp4` (phones, 540x960). A 38-second loop of 19 scenes: Ap. Kimuli, Pr. Tamale and Pr. Solomon preaching, Prayer Conference choirs, youth camp moments and three photos. Film grain is a CSS overlay (`assets/img/grain.png`), not baked into the video. Keep each file under about 4 MB, and give a replacement a new file name so browsers do not show the cached one.
 - **Dark mode:** colours are CSS variables at the top of `styles.css`, with a dark set under `[data-theme="dark"]`. The theme button is added by `assets/layout.js`.
 
 ## Preview locally

@@ -171,6 +171,10 @@ body.is-locked { overflow: hidden; }
 .hero + * { border-radius: 28px 28px 0 0; margin-top: -28px; }
 .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.1) 25%, rgba(0,0,0,.15) 55%, rgba(0,0,0,.75) 100%); }
+/* Film grain over the video: a small noise tile that jumps around a few times a second */
+.hero__shade::after { content: ""; position: absolute; inset: -60px; background: url("assets/img/grain.png") 0 0 / 180px 180px; opacity: .22; mix-blend-mode: overlay; animation: grain .6s steps(4) infinite; pointer-events: none; }
+@keyframes grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-37px, 21px); } 50% { transform: translate(24px, -43px); } 75% { transform: translate(-15px, -29px); } 100% { transform: translate(41px, 33px); } }
+@media (prefers-reduced-motion: reduce) { .hero__shade::after { animation: none; } }
 .hero__content { position: relative; padding-top: 160px; padding-bottom: clamp(56px, 6vw, 88px); }
 .hero__title { font-size: clamp(46px, 6.2vw, 116px); font-weight: 600; letter-spacing: -0.045em; line-height: .95; }
 .hero__title span { display: block; }
@@ -413,6 +417,8 @@ body.is-locked { overflow: hidden; }
 .loc__body { padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center; }
 .loc__body .h1 { margin-bottom: 12px; }
 .loc__addr { color: var(--ink-2); font-size: 18px; margin-bottom: 24px; }
+.loc__phone { color: var(--ink-2); margin: -8px 0 24px; }
+.loc__phone a { color: var(--ink); font-weight: 600; }
 .loc__times { margin: 0 0 28px; display: grid; gap: 12px; }
 .loc__times div { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .loc__times dt { color: var(--ink-2); }
