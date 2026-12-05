@@ -5,29 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CDMI Church | Christian Discipleship Ministries International</title>
   <meta name="description" content="Christian Discipleship Ministries International (CDMI). One church family in Kololo, Mulawa, Namungoona and online, led by Apostle Dr. Michael Kimuli. Join us this Sunday." />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)" />
   <meta property="og:title" content="CDMI Church" />
   <meta property="og:description" content="One church family that prays, studies the Word and makes disciples." />
-  <meta property="og:image" content="assets/img/hero-poster.jpg" />
+  <meta property="og:image" content="assets/img/hero-poster-2.jpg" />
   <link rel="icon" href="assets/img/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="assets/img/hero-poster.jpg" />
-  <link rel="stylesheet" href="styles.css?v=3" />
-  <script>document.documentElement.classList.add("js")</script>
-  <script src="assets/data.js?v=3"></script>
+  <link rel="preload" as="image" href="assets/img/hero-poster-2.jpg" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("theme");if(t)d.setAttribute("data-theme",t)}catch(e){}})(document.documentElement)</script>
+  <script src="assets/data.js?v=4"></script>
 </head>
 <body class="has-hero">
-  <script src="assets/layout.js?v=3" data-part="header"></script>
+  <script src="assets/layout.js?v=4" data-part="header"></script>
 
   <main id="main">
 
     <!-- Hero: short muted loop cut from CDMI service footage -->
     <section class="hero" id="top">
-      <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg" aria-hidden="true">
-        <source src="assets/video/hero-sm.mp4" type="video/mp4" media="(max-width: 700px)" />
-        <source src="assets/video/hero.mp4" type="video/mp4" />
+      <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster-2.jpg" aria-hidden="true">
+        <source src="assets/video/hero-2-sm.mp4" type="video/mp4" media="(max-width: 700px)" />
+        <source src="assets/video/hero-2.mp4" type="video/mp4" />
       </video>
       <div class="hero__shade"></div>
       <div class="wrap hero__content">
@@ -89,7 +90,7 @@
       </div>
     </section>
 
-    <!-- New here -->
+    <!-- New here: cards pin and stack as you scroll -->
     <section class="section">
       <div class="wrap">
         <div class="head head--row reveal">
@@ -99,48 +100,61 @@
           </div>
           <a href="new.html" class="btn btn--ghost">Plan your first visit</a>
         </div>
-        <div class="tiles">
-          <a class="tile reveal" href="about.html">
-            <img src="assets/img/apostle-kimuli.jpg" alt="" loading="lazy" />
-            <span class="tile__label">Our Story <i aria-hidden="true">→</i></span>
-          </a>
-          <a class="tile reveal" href="about.html#beliefs">
-            <img src="assets/img/bible-open.jpg" alt="" loading="lazy" />
-            <span class="tile__label">What We Believe <i aria-hidden="true">→</i></span>
-          </a>
-          <a class="tile reveal" href="family.html#care-rings">
-            <img src="assets/img/carering-sunday.jpg" alt="" loading="lazy" />
-            <span class="tile__label">Join a Care Ring <i aria-hidden="true">→</i></span>
-          </a>
-          <a class="tile reveal" href="new.html">
-            <img src="assets/img/live-4oMZBjtEei0.jpg" alt="" loading="lazy" />
-            <span class="tile__label">Visit Us <i aria-hidden="true">→</i></span>
-          </a>
-        </div>
+        <ul class="stack">
+          <li class="stack__item" style="--i:0">
+            <a class="stack__card" href="about.html">
+              <div class="stack__media"><img src="assets/img/apostle-kimuli.jpg" alt="" loading="lazy" style="object-position:50% 25%" /></div>
+              <div class="stack__body">
+                <h3 class="h1">Our Story</h3>
+                <p class="lead">Twenty years of prayer, discipleship and new branches, led by Apostle Dr. Michael Kimuli.</p>
+                <span class="link-arrow">Read our story <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </li>
+          <li class="stack__item" style="--i:1">
+            <a class="stack__card" href="about.html#beliefs">
+              <div class="stack__media"><img src="assets/img/bible-open.jpg" alt="" loading="lazy" /></div>
+              <div class="stack__body">
+                <h3 class="h1">What We Believe</h3>
+                <p class="lead">Our vision, our mission and the Scriptures they come from.</p>
+                <span class="link-arrow">Our beliefs <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </li>
+          <li class="stack__item" style="--i:2">
+            <a class="stack__card" href="family.html#care-rings">
+              <div class="stack__media"><img src="assets/img/carering-sunday.jpg" alt="" loading="lazy" /></div>
+              <div class="stack__body">
+                <h3 class="h1">Join a Care Ring</h3>
+                <p class="lead">Small groups in every branch where we pray together, check on each other and share the love of God.</p>
+                <span class="link-arrow">Care Rings <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </li>
+          <li class="stack__item" style="--i:3">
+            <a class="stack__card" href="new.html">
+              <div class="stack__media"><img src="assets/img/branch-mulawa.jpg" alt="" loading="lazy" /></div>
+              <div class="stack__body">
+                <h3 class="h1">Visit Us</h3>
+                <p class="lead">Service times, what to expect and what we have for your kids.</p>
+                <span class="link-arrow">Plan your visit <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- CDMI Family: rotating branches, then care rings, youth camp and online -->
-    <section class="section section--dark" id="family">
-      <div class="wrap">
-        <div class="rotator" data-rotator>
-          <div class="rotator__text">
-            <p class="kicker kicker--sun">CDMI Family</p>
-            <h2 class="rotator__title">Join us in <span class="rotator__names" aria-live="polite"></span></h2>
-            <p class="rotator__info" data-rot-info></p>
-            <div class="btn-row">
-              <a href="family.html" class="btn btn--light">Meet the family</a>
-              <a href="#" class="btn btn--glass" data-rot-link>Details</a>
-            </div>
-            <div class="rotator__dots" role="tablist" aria-label="Choose a location"></div>
-          </div>
-          <div class="rotator__media" aria-hidden="true"></div>
-        </div>
-        <div class="famlinks">
-          <a class="famlink reveal" href="family.html#care-rings"><img src="assets/img/carering-kololo.jpg" alt="" loading="lazy" /><span><b>Care Rings</b><small>Small groups in every branch</small></span><i aria-hidden="true">→</i></a>
-          <a class="famlink reveal" href="family.html#youth-camp"><img src="assets/img/camp-worship.jpg" alt="" loading="lazy" /><span><b>Youth Camp</b><small>Addicted to Jesus</small></span><i aria-hidden="true">→</i></a>
-          <a class="famlink reveal" href="family.html#online"><img src="assets/img/yt-2GweiW5qXbk.jpg" alt="" loading="lazy" /><span><b>Online</b><small>Watch live on YouTube</small></span><i aria-hidden="true">→</i></a>
-        </div>
+    <!-- CDMI Family: branches, care rings and camp in an auto-scrolling 3D carousel -->
+    <section class="section section--grey" id="family">
+      <div class="wrap family__head reveal">
+        <p class="label"><i></i>CDMI Family</p>
+        <h2 class="display">Find your branch</h2>
+        <p class="lead">Three branches and an online family. Every branch has care rings, and our young people meet every January for youth camp.</p>
+        <a href="family.html" class="btn btn--dark btn--arrow">CDMI Family <i aria-hidden="true">→</i></a>
+      </div>
+      <div class="coverflow" data-coverflow aria-label="CDMI Family">
+        <div class="coverflow__track"></div>
       </div>
     </section>
 
@@ -164,7 +178,7 @@
 
   </main>
 
-  <script src="assets/layout.js?v=3" data-part="footer"></script>
-  <script src="main.js?v=3" defer></script>
+  <script src="assets/layout.js?v=4" data-part="footer"></script>
+  <script src="main.js?v=4" defer></script>
 </body>
 </html>

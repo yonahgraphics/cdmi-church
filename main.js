@@ -27,9 +27,10 @@
   /* ---------- Header: transparent over the hero, solid after ---------- */
   const header = $("#header");
   const hero = $(".hero");
+  const cover = hero && hero.nextElementSibling;   // the section that slides over the pinned hero
   if (hero) header.classList.add("header--overlay");
   onScroll.push(() => {
-    if (hero) header.classList.toggle("is-solid", hero.getBoundingClientRect().bottom <= header.offsetHeight + 1);
+    if (cover) header.classList.toggle("is-solid", cover.getBoundingClientRect().top <= header.offsetHeight + 1);
     else header.classList.toggle("is-scrolled", scrollY > 4);
   });
 
@@ -91,12 +92,20 @@
   }
 
   /* ---------- Hero video: pause when off screen, skip when motion is reduced ---------- */
+  // The hero stays pinned behind the page, so stop the video (and hide the hero)
+  // once the next section has fully covered it.
   const video = $(".hero__video");
   if (video) {
     if (REDUCED) { video.removeAttribute("autoplay"); video.pause(); }
-    else {
-      new IntersectionObserver(([e]) => { e.isIntersecting ? video.play().catch(() => {}) : video.pause(); }).observe(video);
-    }
+    let covered = false;
+    onScroll.push(() => {
+      const now = !!cover && cover.getBoundingClientRect().top <= 0;
+      if (now === covered) return;
+      covered = now;
+      hero.style.visibility = now ? "hidden" : "";
+      if (REDUCED) return;
+      now ? video.pause() : video.play().catch(() => {});
+    });
   }
 
   /* ---------- Scroll text: words go from grey to black as you scroll ---------- */
@@ -119,34 +128,76 @@
     });
   });
 
-  /* ---------- Locations rotator (home) ---------- */
-  const rot = $("[data-rotator]");
-  if (rot && LOCS.length) {
-    const names = $(".rotator__names", rot), media = $(".rotator__media", rot), dots = $(".rotator__dots", rot);
-    const info = $("[data-rot-info]", rot), link = $("[data-rot-link]", rot);
-    names.innerHTML = LOCS.map((l) => `<span>${esc(l.name)}</span>`).join("");
-    media.innerHTML = LOCS.map((l) => `<img src="${esc(l.img)}" alt="" loading="lazy" />`).join("");
-    dots.innerHTML = LOCS.map((l, i) => `<button role="tab" aria-selected="false" data-i="${i}">${esc(l.name)}</button>`).join("");
-    let i = -1, timer = null;
-    const show = (n) => {
-      i = (n + LOCS.length) % LOCS.length;
-      const l = LOCS[i];
-      $$("span", names).forEach((s, k) => s.classList.toggle("is-on", k === i));
-      $$("img", media).forEach((m, k) => m.classList.toggle("is-on", k === i));
-      $$("button", dots).forEach((b, k) => b.setAttribute("aria-selected", String(k === i)));
-      const t = (l.times || []).map(([a, b]) => `${a}: ${b}`).join(" · ");
-      info.textContent = l.id === "online" ? l.address : `${l.address}${t ? ". " + t : ""}`;
-      link.href = l.link || `family.html#${l.id}`;
-      if (l.link) { link.target = "_blank"; link.rel = "noopener"; link.textContent = "Watch live"; }
-      else { link.removeAttribute("target"); link.textContent = `Visit ${l.name}`; }
+  /* ---------- CDMI Family carousel (home): auto-scrolls left to right with a 3D curve ---------- */
+  const cfEl = $("[data-coverflow]");
+  if (cfEl && LOCS.length) {
+    const items = [
+      ...LOCS.map((l) => ({ name: l.name, sub: l.link ? "Watch live" : `Branch · ${l.area}`, img: l.img, href: `family.html#${l.id}` })),
+      { name: "Care Rings", sub: "In every branch", img: "assets/img/carering-kololo.jpg", href: "family.html#care-rings" },
+      { name: "Youth Camp", sub: "Every January", img: "assets/img/camp-worship.jpg", href: "family.html#youth-camp" }
+    ];
+    const track = $(".coverflow__track", cfEl);
+    const set = items.map((it) => `<a class="cf" href="${esc(it.href)}" draggable="false"><img src="${esc(it.img)}" alt="" loading="lazy" /><span class="cf__text"><b>${esc(it.name)}</b><span>${esc(it.sub)}</span></span></a>`).join("");
+    track.innerHTML = set + set + set;          // three copies so the loop never shows a gap
+    const cards = $$(".cf", track);
+    let cardW = 0, step = 0, total = 0, vw = 0, offset = 0, last = 0, raf = 0, visible = false, paused = false, drag = null;
+    const SPEED = 40;                            // pixels per second
+    const measure = () => {
+      cardW = cards[0].offsetWidth; step = cardW + Math.max(16, cardW * 0.08);
+      total = step * cards.length; vw = cfEl.clientWidth;
+      offset = offset || (vw / 2 - cardW / 2);  // start with a card in the centre
+      layout();
     };
-    const start = () => { if (!REDUCED && !timer) timer = setInterval(() => show(i + 1), 3200); };
-    const stop = () => { clearInterval(timer); timer = null; };
-    dots.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { stop(); show(+b.dataset.i); } });
-    rot.addEventListener("mouseenter", stop);
-    rot.addEventListener("mouseleave", start);
-    new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(rot);
-    show(0);
+    const layout = () => {
+      for (let i = 0; i < cards.length; i++) {
+        const x = (((i * step + offset) % total) + total) % total - step;
+        const d = Math.max(-1.6, Math.min(1.6, (x + cardW / 2 - vw / 2) / (vw / 2)));
+        cards[i].style.transform = `translate3d(${x.toFixed(1)}px,0,${(-Math.abs(d) * 140).toFixed(1)}px) rotateY(${(-d * 22).toFixed(2)}deg)`;
+      }
+    };
+    const frame = (t) => {
+      raf = 0;
+      if (!visible) return;
+      const dt = last ? Math.min(64, t - last) : 0;
+      last = t;
+      if (!paused && !drag) offset += (SPEED * dt) / 1000;
+      layout();
+      raf = requestAnimationFrame(frame);
+    };
+    const run = () => { if (!raf && visible && !REDUCED) { last = 0; raf = requestAnimationFrame(frame); } };
+    measure();
+    addEventListener("resize", measure, { passive: true });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(cfEl);
+    cfEl.addEventListener("mouseenter", () => { paused = true; });
+    cfEl.addEventListener("mouseleave", () => { paused = false; });
+    // Drag or swipe sideways to scrub through the family
+    cfEl.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, start: offset, moved: false }; });
+    addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 6) { drag.moved = true; cfEl.classList.add("is-dragging"); }
+      offset = drag.start + dx;
+      if (REDUCED || !raf) layout();
+    }, { passive: true });
+    addEventListener("pointerup", () => { if (drag) { cfEl.classList.remove("is-dragging"); setTimeout(() => { drag = null; }, 0); } });
+    cfEl.addEventListener("click", (e) => { if (drag && drag.moved) e.preventDefault(); }, true);
+  }
+
+  /* ---------- Theme: Auto / Light / Dark ---------- */
+  const themeBtn = $("#themeBtn"), themeMenu = $("#themeMenu");
+  if (themeBtn) {
+    const current = () => { try { return localStorage.getItem("theme") || "auto"; } catch (_) { return "auto"; } };
+    const mark = () => $$("button", themeMenu).forEach((b) => b.setAttribute("aria-checked", String(b.dataset.theme === current())));
+    themeBtn.addEventListener("click", (e) => { e.stopPropagation(); themeMenu.hidden = !themeMenu.hidden; themeBtn.setAttribute("aria-expanded", String(!themeMenu.hidden)); mark(); });
+    themeMenu.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-theme]");
+      if (!b) return;
+      const t = b.dataset.theme;
+      try { t === "auto" ? localStorage.removeItem("theme") : localStorage.setItem("theme", t); } catch (_) {}
+      t === "auto" ? document.documentElement.removeAttribute("data-theme") : document.documentElement.setAttribute("data-theme", t);
+      mark(); themeMenu.hidden = true; themeBtn.setAttribute("aria-expanded", "false");
+    });
+    document.addEventListener("click", (e) => { if (!e.target.closest(".theme")) { themeMenu.hidden = true; themeBtn.setAttribute("aria-expanded", "false"); } });
   }
 
   /* ---------- Locations page ---------- */

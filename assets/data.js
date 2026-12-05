@@ -163,6 +163,7 @@ window.CDMI_EVENTS = [
    rotator and the Locations page. Leave `times` empty if not confirmed yet. */
 /* Contact numbers (from the Prayer Conference 2026 flyer). */
 window.CDMI_PHONES = ["+256 772 419 501", "+256 704 409 126", "+256 767 609 118"];
+window.CDMI_EMAIL = "admin@cdmichurch.org";
 
 /* The CDMI Family: every branch, in alphabetical order, then online.
    A new entry shows up in the menu, the home rotator, the footer and the CDMI Family page. */
