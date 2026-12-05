@@ -4,471 +4,372 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CDMI Church | Christian Discipleship Ministries International</title>
-  <meta name="description" content="Christian Discipleship Ministries International (CDMI), Kololo, Kampala. Teaching the whole truth, delivering the captives, making disciples. Led by Apostle Dr. Michael Kimuli." />
-  <meta name="theme-color" content="#060d22" />
-  <meta property="og:title" content="CDMI Church | Celebrating 20 Years" />
-  <meta property="og:description" content="Teaching the whole truth. Delivering the captives. Making disciples." />
+  <meta name="description" content="Christian Discipleship Ministries International (CDMI), Kololo, Kampala. Led by Apostle Dr. Michael Kimuli. Join us this Sunday." />
+  <meta name="theme-color" content="#ffffff" />
+  <meta property="og:title" content="CDMI Church | Kololo, Kampala" />
+  <meta property="og:description" content="A church family in Kololo that prays, studies the Word and makes disciples." />
   <meta property="og:image" content="assets/img/worship.jpg" />
   <link rel="icon" href="assets/img/logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/img/worship.jpg" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add("js")</script>
 </head>
-<body class="is-loading">
+<body>
 
-  <!-- ============ PRELOADER ============ -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader__inner">
-      <img src="assets/img/logo.jpg" alt="" class="loader__logo" />
-      <div class="loader__count"><span id="loaderCount">0</span>%</div>
-      <div class="loader__bar"><i id="loaderBar"></i></div>
-    </div>
-  </div>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ============ ANNOUNCEMENT BAR: conference countdown (closeable) ============ -->
-  <div class="announce" id="announce" role="region" aria-label="Prayer Conference countdown">
-    <div class="announce__inner">
-      <span class="announce__pulse" aria-hidden="true"></span>
-      <strong>Annual Prayer Conference</strong>
-      <span class="announce__sep">·</span>
-      <span>20 Dec 2026</span>
-      <span class="announce__sep">·</span>
-      <span class="announce__count" data-countdown="mini">--d --h --m --s</span>
-      <a href="#conference" class="announce__link">Details →</a>
-    </div>
-    <button class="close-btn" data-close="announce" aria-label="Close announcement">
-      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-
-  <!-- ============ 20 YEARS POPUP (closeable) ============ -->
-  <div class="jubilee" id="jubilee" role="dialog" aria-modal="true" aria-labelledby="jubileeTitle" hidden>
-    <div class="jubilee__backdrop" data-close="jubilee"></div>
-    <div class="jubilee__card">
-      <button class="close-btn close-btn--lg" data-close="jubilee" aria-label="Close 20 years celebration">
-        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-      <canvas class="jubilee__confetti" id="confetti"></canvas>
-      <img src="assets/img/20-years.png" alt="Celebrating 20 Years Anniversary, CDMI" class="jubilee__badge" />
-      <p class="eyebrow eyebrow--gold">2006 to 2026</p>
-      <h2 id="jubileeTitle" class="jubilee__title">20 Years of <em>Faithfulness</em></h2>
-      <p class="jubilee__text">Two decades of teaching the Word, praying for breakthrough and making disciples. Come celebrate with us.</p>
-      <div class="jubilee__actions">
-        <a href="#anniversary" class="btn btn--gold" data-close="jubilee">Celebrate with us</a>
-        <button class="btn btn--ghost" data-close="jubilee">Maybe later</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============ MINISTRY DETAIL DRAWER ============ -->
-  <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
-    <div class="drawer__backdrop" data-close="drawer"></div>
-    <aside class="drawer__panel" data-lenis-prevent>
-      <button class="close-btn close-btn--lg" data-close="drawer" aria-label="Close ministry details">
-        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-      <div class="drawer__hero"><img alt="" id="drawerImg" /></div>
-      <div class="drawer__body">
-        <p class="eyebrow" id="drawerNum"></p>
-        <h2 id="drawerTitle" class="drawer__title"></h2>
-        <p class="drawer__tagline" id="drawerTag"></p>
-        <div id="drawerText"></div>
-        <div id="drawerProgs"></div>
-        <div class="drawer__nav">
-          <button class="btn btn--ghost btn--small" id="drawerPrev">← Previous</button>
-          <button class="btn btn--ghost btn--small" id="drawerNext">Next →</button>
-        </div>
-      </div>
-    </aside>
-  </div>
-
-  <div class="cursor" aria-hidden="true"><span></span></div>
-  <div class="grain" aria-hidden="true"></div>
-
-  <!-- ============ NAV ============ -->
-  <header class="nav" id="nav">
-    <a href="#top" class="nav__brand" aria-label="CDMI home">
-      <img src="assets/img/logo.jpg" alt="" />
-      <span><b>CDMI</b><small>Church · Kololo</small></span>
+  <!-- Announcement bar -->
+  <div class="topbar" id="topbar">
+    <a href="#conference" class="topbar__link">
+      <span class="topbar__dot" aria-hidden="true"></span>
+      <b>Annual Prayer Conference</b>
+      <span class="topbar__meta">Sunday 20 December <span data-days></span></span>
+      <span class="topbar__arrow" aria-hidden="true">→</span>
     </a>
-    <nav class="nav__links" aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#ministries">Ministries</a>
-      <a href="#discipleship">Discipleship</a>
-      <a href="#events">Events</a>
-      <a href="#sermons">Sermons</a>
-      <a href="#branches">Branches</a>
-    </nav>
-    <a href="#conference" class="btn btn--small btn--gold nav__cta">Prayer Conference</a>
-    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a href="#top" class="brand" aria-label="CDMI Church home">
+        <img src="assets/img/logo.jpg" alt="" width="40" height="40" />
+        <span>CDMI Church</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#new">I'm New</a>
+        <a href="#ministries">Ministries</a>
+        <a href="#events">Events</a>
+        <a href="#sermons">Sermons</a>
+        <a href="#locations">Locations</a>
+      </nav>
+      <div class="header__actions">
+        <a href="https://www.youtube.com/@MichaelKimuli" target="_blank" rel="noopener" class="btn btn--ghost btn--sm header__live">Watch live</a>
+        <a href="#locations" class="btn btn--dark btn--sm">Plan a visit</a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+      </div>
+    </div>
   </header>
 
-  <div class="menu" id="menu" aria-hidden="true">
-    <nav>
-      <a href="#about">About</a>
-      <a href="#ministries">Ministries</a>
-      <a href="#discipleship">Discipleship</a>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile">
+      <a href="#new">I'm New</a>
+      <a href="#about">Our Story</a>
       <a href="#gatherings">Gatherings</a>
+      <a href="#ministries">Ministries</a>
+      <a href="#discipleship">Discipleship School</a>
       <a href="#events">Events</a>
       <a href="#sermons">Sermons</a>
       <a href="#conference">Prayer Conference</a>
-      <a href="#anniversary">20 Years</a>
-      <a href="#branches">Branches</a>
+      <a href="#locations">Locations</a>
     </nav>
+    <a href="https://www.youtube.com/@MichaelKimuli" target="_blank" rel="noopener" class="btn btn--dark">Watch live on YouTube</a>
   </div>
 
-  <main id="top">
+  <main id="main">
 
-    <!-- ============ HERO: 3D parallax, title disintegrates on scroll ============ -->
-    <section class="hero" id="hero">
-      <div class="hero__stage">
-        <div class="hero__layer hero__bg" data-depth="0.15">
-          <img src="assets/img/worship.jpg" alt="Congregation worshipping with raised hands" />
-        </div>
-        <div class="hero__layer hero__glow" data-depth="0.3"></div>
-        <div class="hero__layer hero__rays" data-depth="0.4" aria-hidden="true"></div>
-
-        <div class="hero__content">
-          <p class="eyebrow hero__eyebrow">Christian Discipleship Ministries International</p>
-          <h1 class="hero__title" aria-label="Teaching the whole truth">
-            <span class="split-line" data-split>Teaching the</span>
-            <span class="split-line split-line--serif" data-split>Whole Truth.</span>
-          </h1>
-          <p class="hero__sub">A church in the heart of Kampala. Come pray, grow in the Word and find your church family.</p>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <img class="hero__img" src="assets/img/worship.jpg" alt="Congregation worshipping with hands raised" fetchpriority="high" />
+      <div class="hero__shade"></div>
+      <div class="wrap hero__content">
+        <p class="hero__kicker">Christian Discipleship Ministries International</p>
+        <h1 class="hero__title">Welcome to<br />CDMI Church</h1>
+        <div class="hero__row">
+          <p class="hero__sub">A church family in Kololo, Kampala. We pray, study the Word and help people follow Jesus for life.</p>
           <div class="hero__actions">
-            <a href="#gatherings" class="btn btn--light">Plan a visit</a>
-            <a href="https://www.youtube.com/@MichaelKimuli" target="_blank" rel="noopener" class="btn btn--ghost">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+            <a href="#locations" class="btn btn--light">Plan a visit</a>
+            <a href="https://www.youtube.com/@MichaelKimuli" target="_blank" rel="noopener" class="btn btn--glass">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
               Watch live
             </a>
           </div>
         </div>
-
-        <img src="assets/img/20-years.png" alt="20 years anniversary badge" class="hero__badge hero__layer" data-depth="0.6" />
-      </div>
-      <div class="hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
-    </section>
-
-    <!-- ============ PARTICLE MORPH: motto integrates / disintegrates ============ -->
-    <section class="morph" id="morph" aria-label="Teaching the whole truth, delivering the captives, making disciples, go into all the world">
-      <div class="morph__pin">
-        <canvas class="morph__canvas" id="morphCanvas"></canvas>
-        <div class="morph__captions" aria-hidden="true">
-          <p data-cap="0"><span>01</span> “Teaching them to observe all things whatsoever I have commanded you.” Matthew 28:20</p>
-          <p data-cap="1"><span>02</span> “He hath sent me to preach deliverance to the captives.” Luke 4:18</p>
-          <p data-cap="2"><span>03</span> “Go ye therefore, and make disciples of all nations.” Matthew 28:19</p>
-          <p data-cap="3"><span>04</span> Our motto · Matthew 28:18–20</p>
-        </div>
-        <div class="morph__progress" aria-hidden="true"><i id="morphBar"></i></div>
       </div>
     </section>
 
-    <!-- ============ ABOUT ============ -->
-    <section class="about section" id="about">
-      <div class="container about__grid">
-        <div class="about__media">
-          <div class="about__frame tilt" data-tilt>
-            <img src="assets/img/pastor.jpg" alt="Apostle Dr. Michael Kimuli preaching" />
-            <div class="about__tag">
-              <small>Senior Pastor</small>
-              <b>Apostle Dr. Michael Kimuli</b>
+    <!-- Featured: Prayer Conference -->
+    <section class="section" id="conference">
+      <div class="wrap">
+        <article class="promo reveal">
+          <div class="promo__media">
+            <img src="assets/img/prayer.jpg" alt="People praying with hands raised" loading="lazy" />
+            <span class="promo__badge">20 Dec 2026</span>
+          </div>
+          <div class="promo__body">
+            <p class="kicker">Annual Prayer Conference 2026</p>
+            <h2 class="h2">Revive thy work in the midst of the years.</h2>
+            <p class="muted">We close the year together in fasting, prayer and worship, and believe God for revival in the year ahead.</p>
+            <dl class="promo__meta">
+              <div><dt>When</dt><dd>Sunday, 20 December 2026</dd></div>
+              <div><dt>Where</dt><dd>CDMI Church, Kololo</dd></div>
+            </dl>
+            <div class="countdown" data-countdown aria-live="polite">
+              <div><b data-u="d">00</b><span>Days</span></div>
+              <div><b data-u="h">00</b><span>Hours</span></div>
+              <div><b data-u="m">00</b><span>Mins</span></div>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn--dark" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=CDMI%20Annual%20Prayer%20Conference%202026&dates=20261220T060000Z/20261220T150000Z&details=Annual%20Prayer%20Conference%20at%20Christian%20Discipleship%20Ministries%20International&location=Plot%203A%2F3%20Hesketh%20Bell%20Rd%2C%20Kololo%2C%20Kampala">Add to calendar</a>
+              <a class="btn btn--ghost" href="https://www.youtube.com/@MichaelKimuli" target="_blank" rel="noopener">Stream on YouTube</a>
             </div>
           </div>
-          <img src="assets/img/logo.jpg" alt="CDMI logo" class="about__seal" />
+        </article>
+      </div>
+    </section>
+
+    <!-- New here -->
+    <section class="section section--tight" id="new">
+      <div class="wrap">
+        <div class="head reveal">
+          <h2 class="h1">New to CDMI?</h2>
+          <p class="lead">Start here. Find out who we are, what we believe and where to find us on Sunday.</p>
         </div>
-        <div class="about__copy">
-          <p class="eyebrow">Who we are</p>
-          <h2 class="h2" data-reveal>A church built on <em>prayer.</em></h2>
-          <p class="lead" data-fade>We are Christian Discipleship Ministries International (CDMI), a church family in Kololo, Kampala. We pray, we study the Word, and we help people become lifelong followers of Jesus.</p>
-          <div class="vmm">
-            <div class="vmm__item" data-fade>
-              <span class="vmm__label">Vision</span>
+        <div class="tiles">
+          <a class="tile reveal" href="#about">
+            <img src="assets/img/pastor.jpg" alt="" loading="lazy" />
+            <span class="tile__label">Our Story <i aria-hidden="true">→</i></span>
+          </a>
+          <a class="tile reveal" href="#beliefs">
+            <img src="assets/img/bible-open.jpg" alt="" loading="lazy" />
+            <span class="tile__label">What We Believe <i aria-hidden="true">→</i></span>
+          </a>
+          <a class="tile reveal" href="#gatherings">
+            <img src="assets/img/care.jpg" alt="" loading="lazy" />
+            <span class="tile__label">Get Connected <i aria-hidden="true">→</i></span>
+          </a>
+          <a class="tile reveal" href="#locations">
+            <img src="assets/img/live-4oMZBjtEei0.jpg" alt="" loading="lazy" />
+            <span class="tile__label">Visit Us <i aria-hidden="true">→</i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="wrap split">
+        <figure class="split__media reveal">
+          <img src="assets/img/pastor.jpg" alt="Apostle Dr. Michael Kimuli preaching" loading="lazy" />
+          <figcaption><small>Senior Pastor</small>Apostle Dr. Michael Kimuli</figcaption>
+        </figure>
+        <div class="split__body">
+          <p class="kicker reveal">Our Story</p>
+          <h2 class="h1 reveal">A church built on prayer.</h2>
+          <p class="lead reveal">CDMI is a church family in Kololo, Kampala. For twenty years we have gathered to pray, study the Word and help people become lifelong followers of Jesus.</p>
+          <div class="beliefs" id="beliefs">
+            <div class="belief reveal">
+              <h3>Vision</h3>
               <p>To raise a revived and discipled Christian generation with a servant and father heart.</p>
             </div>
-            <div class="vmm__item" data-fade>
-              <span class="vmm__label">Mission</span>
+            <div class="belief reveal">
+              <h3>Mission</h3>
               <p>To help raise and disciple a generation of prayerful Christians by mentoring, training, prayer networking and equipping them with biblical transforming principles and skills.</p>
             </div>
-            <div class="vmm__item vmm__item--motto" data-fade>
-              <span class="vmm__label">Motto</span>
-              <p>“Go into all the world.”</p>
-              <cite>Matthew 28:18–20</cite>
+            <div class="belief reveal">
+              <h3>Motto</h3>
+              <p>“Go into all the world.” <cite>Matthew 28:18–20</cite></p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ MARQUEE ============ -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Go Into All the World</span><b>✦</b><span>Making Disciples</span><b>✦</b><span>Revival</span><b>✦</b><span>The War Room</span><b>✦</b>
-        <span>Go Into All the World</span><b>✦</b><span>Making Disciples</span><b>✦</b><span>Revival</span><b>✦</b><span>The War Room</span><b>✦</b>
-      </div>
-    </div>
-
-    <!-- ============ MINISTRIES: horizontal 3D scroll, cards open a detail drawer ============ -->
-    <section class="ministries" id="ministries">
-      <div class="ministries__pin">
-        <div class="ministries__head container">
+    <!-- Gatherings -->
+    <section class="section section--grey" id="gatherings">
+      <div class="wrap">
+        <div class="head head--row reveal">
           <div>
-            <p class="eyebrow">Departments &amp; Ministries</p>
-            <h2 class="h2" data-reveal>Twelve ministries. <em>One family.</em></h2>
+            <p class="kicker">Gatherings</p>
+            <h2 class="h1">There is a seat for you.</h2>
           </div>
-          <p class="ministries__hint">Tap any ministry to explore it. Scroll to see more →</p>
+          <a href="#locations" class="btn btn--ghost">Find a location</a>
         </div>
-        <div class="ministries__track" id="minTrack"><!-- rendered from DEPARTMENTS in main.js --></div>
-      </div>
-    </section>
-
-    <!-- ============ DISCIPLESHIP SCHOOL ============ -->
-    <section class="school section" id="discipleship">
-      <div class="container">
-        <div class="school__head">
-          <div>
-            <p class="eyebrow">Discipleship School</p>
-            <h2 class="h2" data-reveal>From new believer <em>to disciple-maker.</em></h2>
-          </div>
-          <p class="lead" data-fade>Four classes that take you deeper. Start with Foundations and keep going. You get a mentor along the way, and then you teach others.</p>
-        </div>
-        <div class="path">
-          <div class="path__line" aria-hidden="true"><i id="pathFill"></i></div>
-          <ol class="path__steps">
-            <li class="step">
-              <span class="step__dot" aria-hidden="true"></span>
-              <span class="step__num">Step 01</span>
-              <h3>Foundation Classes</h3>
-              <p>Start here. Salvation, God, the Holy Spirit, prayer, the Bible and the local church.</p>
-            </li>
-            <li class="step">
-              <span class="step__dot" aria-hidden="true"></span>
-              <span class="step__num">Step 02</span>
-              <h3>Discipleship Classes</h3>
-              <p>Move from knowing the truth to living it and sharing it.</p>
-            </li>
-            <li class="step">
-              <span class="step__dot" aria-hidden="true"></span>
-              <span class="step__num">Step 03</span>
-              <h3>Mentorship Classes</h3>
-              <p>Get paired with a mature believer who walks with you, one on one.</p>
-            </li>
-            <li class="step">
-              <span class="step__dot" aria-hidden="true"></span>
-              <span class="step__num">Step 04</span>
-              <h3>Baptism Classes</h3>
-              <p>Learn what baptism means, then take the step in front of your church family.</p>
-            </li>
-          </ol>
-        </div>
-        <div class="school__cta" data-fade>
-          <p>Open to every member. <b>Ask us how to join.</b></p>
-          <a href="#branches" class="btn btn--gold">Visit us</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ GATHERINGS (light section) ============ -->
-    <section class="gatherings section" id="gatherings">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow eyebrow--dark">Gatherings</p>
-          <h2 class="h2" data-reveal>There is a seat <em>for you.</em></h2>
-        </div>
-        <div class="gpanels" id="gpanels">
-          <article class="gpanel is-active" tabindex="0" aria-expanded="true">
-            <img src="assets/img/live-lYVuG-ulbSM.jpg" alt="Worship team leading a Sunday service at CDMI" loading="lazy" />
-            <span class="gpanel__num">01</span>
-            <span class="gpanel__label" aria-hidden="true">Sunday Service</span>
-            <div class="gpanel__body">
-              <p class="gpanel__when">Sundays</p>
-              <h3>Sunday Service</h3>
-              <p>Worship, the Word and church family. Look out for Youth Sundays and Care-ring Sundays.</p>
-              <a href="#branches" class="gpanel__link">Plan a visit <i>→</i></a>
-            </div>
+        <div class="cards cards--4">
+          <article class="card reveal">
+            <div class="card__img"><img src="assets/img/live-lYVuG-ulbSM.jpg" alt="Worship team leading a Sunday service at CDMI" loading="lazy" /></div>
+            <p class="card__when">Sundays</p>
+            <h3>Sunday Service</h3>
+            <p>Worship, the Word and church family. Look out for Youth Sundays and Care-ring Sundays.</p>
           </article>
-          <article class="gpanel" tabindex="0" aria-expanded="false">
-            <img src="assets/img/live-htXE3SCGm0U.jpg" alt="Lunch Hour Service at CDMI" loading="lazy" />
-            <span class="gpanel__num">02</span>
-            <span class="gpanel__label" aria-hidden="true">Lunch Hour Fellowship</span>
-            <div class="gpanel__body">
-              <p class="gpanel__when">Weekdays · Lunch hour</p>
-              <h3>Lunch Hour Fellowship</h3>
-              <p>A midday break with the Word, right in the middle of the city.</p>
-              <a href="#branches" class="gpanel__link">Plan a visit <i>→</i></a>
-            </div>
+          <article class="card reveal">
+            <div class="card__img"><img src="assets/img/live-htXE3SCGm0U.jpg" alt="Lunch Hour Service at CDMI" loading="lazy" /></div>
+            <p class="card__when">Weekdays · Lunch hour</p>
+            <h3>Lunch Hour Fellowship</h3>
+            <p>A midday break with the Word, right in the middle of the city.</p>
           </article>
-          <article class="gpanel" tabindex="0" aria-expanded="false">
-            <img src="assets/img/prayer.jpg" alt="People praying with hands raised" loading="lazy" />
-            <span class="gpanel__num">03</span>
-            <span class="gpanel__label" aria-hidden="true">War Room Experience</span>
-            <div class="gpanel__body">
-              <p class="gpanel__when">Evenings</p>
-              <h3>War Room Experience</h3>
-              <p>Evening prayer for families, the church, Uganda and the nations.</p>
-              <a href="#branches" class="gpanel__link">Plan a visit <i>→</i></a>
-            </div>
+          <article class="card reveal">
+            <div class="card__img"><img src="assets/img/live-yn3N_pPrTQM.jpg" alt="Evening prayer at CDMI" loading="lazy" /></div>
+            <p class="card__when">Evenings</p>
+            <h3>War Room Experience</h3>
+            <p>Evening prayer for families, the church, Uganda and the nations.</p>
           </article>
-          <article class="gpanel" tabindex="0" aria-expanded="false">
-            <img src="assets/img/bible-open.jpg" alt="An open Bible" loading="lazy" />
-            <span class="gpanel__num">04</span>
-            <span class="gpanel__label" aria-hidden="true">Prayer School</span>
-            <div class="gpanel__body">
-              <p class="gpanel__when">Training</p>
-              <h3>Prayer School</h3>
-              <p>Learn to pray with faith, authority and consistency.</p>
-              <a href="#branches" class="gpanel__link">Plan a visit <i>→</i></a>
-            </div>
+          <article class="card reveal">
+            <div class="card__img"><img src="assets/img/bible-hand.jpg" alt="A hand resting on an open Bible" loading="lazy" /></div>
+            <p class="card__when">Training</p>
+            <h3>Prayer School</h3>
+            <p>Learn to pray with faith, authority and consistency.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ SIGNATURE EVENTS: hover list with floating image ============ -->
-    <section class="events section" id="events">
-      <div class="container">
-        <div class="section-head section-head--row">
+    <!-- Ministries -->
+    <section class="section" id="ministries">
+      <div class="wrap">
+        <div class="head head--row reveal">
           <div>
-            <p class="eyebrow">Signature Events</p>
-            <h2 class="h2" data-reveal>Seasons of <em>encounter.</em></h2>
+            <p class="kicker">Ministries</p>
+            <h2 class="h1">Find your place to serve.</h2>
           </div>
-          <p class="events__note">Tap any event to see the ministry behind it.</p>
+          <p class="lead lead--sm">Twelve teams, one church. Tap a ministry to see what it does.</p>
         </div>
-        <ul class="event-list" id="eventList"><!-- rendered from EVENTS in main.js --></ul>
-      </div>
-      <div class="event-float" id="eventFloat" aria-hidden="true"><img alt="" /></div>
-    </section>
-    <!-- ============ CONFERENCE: tile disintegrate + countdown ============ -->
-    <section class="conference" id="conference">
-      <div class="conference__tiles" id="tiles" aria-hidden="true"></div>
-      <div class="conference__shade"></div>
-      <div class="container conference__inner">
-        <p class="eyebrow eyebrow--gold">Annual Prayer Conference 2026</p>
-        <h2 class="conference__title" data-reveal>Revive Thy Work <em>in the midst of the years.</em></h2>
-        <p class="conference__lede" data-fade>We close the year together in fasting, prayer and worship, and believe God for breakthrough and revival in the year ahead.</p>
-        <p class="conference__meta">
-          <span><svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Sunday, 20 December 2026</span>
-          <span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> CDMI Church, Kololo</span>
-        </p>
-        <div class="countdown" data-countdown="full" aria-live="polite">
-          <div class="countdown__unit"><b data-u="d">00</b><span>Days</span></div>
-          <div class="countdown__unit"><b data-u="h">00</b><span>Hours</span></div>
-          <div class="countdown__unit"><b data-u="m">00</b><span>Minutes</span></div>
-          <div class="countdown__unit"><b data-u="s">00</b><span>Seconds</span></div>
-        </div>
-        <div class="conference__actions">
-          <a class="btn btn--gold" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=CDMI%20Annual%20Prayer%20Conference%202026&dates=20261220T060000Z/20261220T150000Z&details=Annual%20Prayer%20Conference%20at%20Christian%20Discipleship%20Ministries%20International&location=Plot%203A%2F3%20Hesketh%20Bell%20Rd%2C%20Kololo%2C%20Kampala">Add to calendar</a>
-          <a class="btn btn--ghost" href="https://www.youtube.com/@MichaelKimuli" target="_blank" rel="noopener">Stream on YouTube</a>
-        </div>
+        <div class="ministries" id="minGrid"><!-- rendered from assets/data.js --></div>
       </div>
     </section>
 
-    <!-- ============ 20 YEARS ============ -->
-    <section class="anniv section" id="anniversary">
-      <div class="anniv__big" aria-hidden="true">20</div>
-      <div class="container anniv__grid">
-        <div class="anniv__badge-wrap">
-          <img src="assets/img/20-years.png" alt="Celebrating 20 Years Anniversary badge" class="anniv__badge" id="annivBadge" />
-        </div>
-        <div>
-          <p class="eyebrow eyebrow--gold">2006 to 2026</p>
-          <h2 class="h2" data-reveal>Twenty years of <em>God’s faithfulness.</em></h2>
-          <p class="lead" data-fade>Twenty years of prayer altars, discipleship classes and new branches. We are looking back with thanks and forward with faith.</p>
-          <div class="stats">
-            <div class="stat" data-fade><b><span data-count="20">0</span></b><small>Years of ministry</small></div>
-            <div class="stat" data-fade><b><span data-count="3">0</span></b><small>Pillars of our mission</small></div>
-            <div class="stat" data-fade><b><span data-count="12">0</span></b><small>Ministries serving today</small></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SERMONS ============ -->
-    <section class="sermons section" id="sermons">
-      <div class="container">
-        <div class="section-head section-head--row">
+    <!-- Discipleship School -->
+    <section class="section section--dark" id="discipleship">
+      <div class="wrap">
+        <div class="head head--row reveal">
           <div>
-            <p class="eyebrow">Sermons</p>
-            <h2 class="h2" data-reveal>Hear the <em>Word.</em></h2>
+            <p class="kicker kicker--sun">Discipleship School</p>
+            <h2 class="h1">From new believer to disciple-maker.</h2>
           </div>
-          <a href="https://www.youtube.com/@MichaelKimuli/videos" target="_blank" rel="noopener" class="btn btn--ghost">All messages on YouTube →</a>
+          <p class="lead lead--sm">Four classes that take you deeper. You get a mentor along the way, and then you teach others.</p>
+        </div>
+        <ol class="steps">
+          <li class="reveal"><span>01</span><h3>Foundation Classes</h3><p>Start here. Salvation, God, the Holy Spirit, prayer, the Bible and the local church.</p></li>
+          <li class="reveal"><span>02</span><h3>Discipleship Classes</h3><p>Move from knowing the truth to living it and sharing it.</p></li>
+          <li class="reveal"><span>03</span><h3>Mentorship Classes</h3><p>Get paired with a mature believer who walks with you, one on one.</p></li>
+          <li class="reveal"><span>04</span><h3>Baptism Classes</h3><p>Learn what baptism means, then take the step in front of your church family.</p></li>
+        </ol>
+        <p class="steps__note reveal">Open to every member. <a href="#locations">Ask us how to join →</a></p>
+      </div>
+    </section>
+
+    <!-- Events -->
+    <section class="section" id="events">
+      <div class="wrap">
+        <div class="head head--row reveal">
+          <div>
+            <p class="kicker">Events</p>
+            <h2 class="h1">What's on through the year.</h2>
+          </div>
+          <p class="lead lead--sm">Tap an event to see the ministry behind it.</p>
+        </div>
+        <ul class="events" id="eventList"><!-- rendered from assets/data.js --></ul>
+      </div>
+    </section>
+
+    <!-- Sermons -->
+    <section class="section section--grey" id="sermons">
+      <div class="wrap">
+        <div class="head head--row reveal">
+          <div>
+            <p class="kicker">Sermons</p>
+            <h2 class="h1">Hear the Word.</h2>
+          </div>
+          <a href="https://www.youtube.com/@MichaelKimuli/videos" target="_blank" rel="noopener" class="btn btn--ghost">All messages on YouTube</a>
         </div>
 
-        <div class="featured" data-fade>
+        <div class="featured reveal">
           <button class="featured__player" id="featured" data-id="2GweiW5qXbk" aria-label="Play Remember the Lord">
-            <img src="assets/img/yt-2GweiW5qXbk.jpg" alt="Remember the Lord sermon thumbnail" />
-            <span class="play"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span>
+            <img src="assets/img/yt-2GweiW5qXbk.jpg" alt="" loading="lazy" />
+            <span class="play"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span>
           </button>
           <div class="featured__info">
-            <p class="eyebrow">Featured message</p>
-            <h3>Remember the Lord</h3>
-            <p>Apostle Dr. Michael Kimuli · Deuteronomy 8:10–18</p>
+            <p class="kicker">Latest message</p>
+            <h3 class="h2">Remember the Lord</h3>
+            <p class="muted">Apostle Dr. Michael Kimuli · Deuteronomy 8:10–18</p>
           </div>
         </div>
 
-        <div class="sermon-grid">
-          <a class="sermon" data-fade href="https://www.youtube.com/watch?v=htXE3SCGm0U" target="_blank" rel="noopener">
-            <div class="sermon__img"><img src="assets/img/live-htXE3SCGm0U.jpg" alt="" loading="lazy" /></div>
-            <h4>The Power of Sacrifice</h4><p>Lunch Hour Service</p>
+        <div class="cards cards--3">
+          <a class="card card--link reveal" href="https://www.youtube.com/watch?v=htXE3SCGm0U" target="_blank" rel="noopener">
+            <div class="card__img card__img--wide"><img src="assets/img/live-htXE3SCGm0U.jpg" alt="" loading="lazy" /></div>
+            <h3>The Power of Sacrifice</h3><p>Lunch Hour Service</p>
           </a>
-          <a class="sermon" data-fade href="https://www.youtube.com/watch?v=d-K6lHyLABI" target="_blank" rel="noopener">
-            <div class="sermon__img"><img src="assets/img/yt-d-K6lHyLABI.jpg" alt="" loading="lazy" /></div>
-            <h4>Free Indeed (II)</h4><p>Ap. Dr. Michael Kimuli</p>
+          <a class="card card--link reveal" href="https://www.youtube.com/watch?v=d-K6lHyLABI" target="_blank" rel="noopener">
+            <div class="card__img card__img--wide"><img src="assets/img/yt-d-K6lHyLABI.jpg" alt="" loading="lazy" /></div>
+            <h3>Free Indeed (II)</h3><p>Ap. Dr. Michael Kimuli</p>
           </a>
-          <a class="sermon" data-fade href="https://www.youtube.com/watch?v=L0gaCm4O8GI" target="_blank" rel="noopener">
-            <div class="sermon__img"><img src="assets/img/yt-L0gaCm4O8GI.jpg" alt="" loading="lazy" /></div>
-            <h4>God Rolls Away the Reproach</h4><p>Free Indeed series</p>
+          <a class="card card--link reveal" href="https://www.youtube.com/watch?v=L0gaCm4O8GI" target="_blank" rel="noopener">
+            <div class="card__img card__img--wide"><img src="assets/img/yt-L0gaCm4O8GI.jpg" alt="" loading="lazy" /></div>
+            <h3>God Rolls Away the Reproach</h3><p>Free Indeed series</p>
           </a>
-          <a class="sermon" data-fade href="https://www.youtube.com/watch?v=PpwA4a1_1TQ" target="_blank" rel="noopener">
-            <div class="sermon__img"><img src="assets/img/yt-PpwA4a1_1TQ.jpg" alt="" loading="lazy" /></div>
-            <h4>The Spirit of Profitless Labour</h4><p>Deliverance teaching</p>
+          <a class="card card--link reveal" href="https://www.youtube.com/watch?v=PpwA4a1_1TQ" target="_blank" rel="noopener">
+            <div class="card__img card__img--wide"><img src="assets/img/yt-PpwA4a1_1TQ.jpg" alt="" loading="lazy" /></div>
+            <h3>The Spirit of Profitless Labour</h3><p>Deliverance teaching</p>
           </a>
-          <a class="sermon" data-fade href="https://www.youtube.com/watch?v=oabeChsTFec" target="_blank" rel="noopener">
-            <div class="sermon__img"><img src="assets/img/yt-oabeChsTFec.jpg" alt="" loading="lazy" /></div>
-            <h4>Deliverance of the Soul</h4><p>Pr. Michael Kutesa</p>
+          <a class="card card--link reveal" href="https://www.youtube.com/watch?v=oabeChsTFec" target="_blank" rel="noopener">
+            <div class="card__img card__img--wide"><img src="assets/img/yt-oabeChsTFec.jpg" alt="" loading="lazy" /></div>
+            <h3>Deliverance of the Soul</h3><p>Pr. Michael Kutesa</p>
           </a>
-          <a class="sermon" data-fade href="https://www.youtube.com/watch?v=n896xRjB2Ww" target="_blank" rel="noopener">
-            <div class="sermon__img"><img src="assets/img/yt-n896xRjB2Ww.jpg" alt="" loading="lazy" /></div>
-            <h4>Women’s Conference 2026</h4><p>Praise &amp; Worship</p>
+          <a class="card card--link reveal" href="https://www.youtube.com/watch?v=n896xRjB2Ww" target="_blank" rel="noopener">
+            <div class="card__img card__img--wide"><img src="assets/img/yt-n896xRjB2Ww.jpg" alt="" loading="lazy" /></div>
+            <h3>Women’s Conference 2026</h3><p>Praise &amp; Worship</p>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ============ BRANCHES ============ -->
-    <section class="branches section" id="branches">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Branches</p>
-          <h2 class="h2" data-reveal>One family, <em>many altars.</em></h2>
+    <!-- 20 years -->
+    <section class="section" id="anniversary">
+      <div class="wrap">
+        <div class="anniv reveal">
+          <img src="assets/img/20-years.png" alt="Celebrating 20 Years Anniversary badge" class="anniv__badge" loading="lazy" width="447" height="447" />
+          <div>
+            <p class="kicker">2006 to 2026</p>
+            <h2 class="h1">Twenty years of God’s faithfulness.</h2>
+            <p class="lead">Twenty years of prayer altars, discipleship classes and new branches. We look back with thanks and forward with faith.</p>
+          </div>
         </div>
-        <div class="branch-grid">
-          <article class="branch branch--main" data-fade>
-            <div class="branch__map">
+        <div class="stats">
+          <div class="reveal"><b>20</b><span>Years of ministry</span></div>
+          <div class="reveal"><b>12</b><span>Ministries serving today</span></div>
+          <div class="reveal"><b>4</b><span>Classes in the Discipleship School</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Locations -->
+    <section class="section section--grey" id="locations">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="kicker">Locations</p>
+          <h2 class="h1">Join us this Sunday.</h2>
+          <p class="lead">Visit our headquarters in Kololo or one of our branches.</p>
+        </div>
+        <div class="places">
+          <article class="place place--main reveal">
+            <div class="place__map">
               <iframe title="Map of CDMI Church Kololo" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
                 src="https://www.google.com/maps?q=CDMI+Church+Kololo,+Hesketh+Bell+Road,+Kampala&output=embed"></iframe>
             </div>
-            <div class="branch__body">
+            <div class="place__body">
               <span class="pill">Headquarters</span>
-              <h3>CDMI Church Kololo</h3>
+              <h3>CDMI Kololo</h3>
               <p>Plot 3A/3 Hesketh Bell Road, Kololo, Kampala, Uganda</p>
-              <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=CDMI+Church+Kololo+Hesketh+Bell+Road+Kampala">Get directions →</a>
+              <a class="btn btn--dark btn--sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=CDMI+Church+Kololo+Hesketh+Bell+Road+Kampala">Get directions</a>
             </div>
           </article>
-          <article class="branch" data-fade>
-            <div class="branch__img"><img src="assets/img/church.jpg" alt="Church rooftop with cross against a blue sky" loading="lazy" /></div>
-            <div class="branch__body">
+          <article class="place reveal">
+            <div class="place__img"><img src="assets/img/church.jpg" alt="Church rooftop with a cross against a blue sky" loading="lazy" /></div>
+            <div class="place__body">
               <span class="pill">Branch</span>
               <h3>CDMI Mulawa</h3>
               <p>Our congregation in Mulawa, Wakiso.</p>
               <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mulawa+Uganda">Get directions →</a>
             </div>
           </article>
-          <article class="branch branch--more" data-fade>
-            <div class="branch__body">
-              <h3>More branches</h3>
+          <article class="place place--more reveal">
+            <div class="place__body">
+              <h3>Looking for another branch?</h3>
               <p>CDMI has more congregations in Uganda and beyond. Message us and we will point you to the closest one.</p>
-              <a class="btn btn--gold" target="_blank" rel="noopener" href="https://www.instagram.com/cdmi_church/">Message us</a>
+              <a class="btn btn--light btn--sm" target="_blank" rel="noopener" href="https://www.instagram.com/cdmi_church/">Message us</a>
             </div>
           </article>
         </div>
@@ -477,36 +378,63 @@
 
   </main>
 
-  <!-- ============ FOOTER ============ -->
+  <!-- Footer -->
   <footer class="footer">
-    <div class="footer__big" aria-hidden="true"><span data-split>Making Disciples</span></div>
-    <div class="container footer__grid">
-      <div class="footer__brand">
-        <img src="assets/img/logo.jpg" alt="CDMI logo" />
-        <p class="footer__vision">“Go into all the world.” Matthew 28:18–20</p>
-        <p>Christian Discipleship Ministries International<br />Plot 3A/3 Hesketh Bell Rd, Kololo, Kampala</p>
+    <div class="wrap">
+      <div class="footer__cta">
+        <h2>Go into all the world.</h2>
+        <p>Matthew 28:18–20</p>
       </div>
-      <div>
-        <h5>Explore</h5>
-        <a href="#about">About</a><a href="#ministries">Ministries</a><a href="#discipleship">Discipleship School</a><a href="#events">Events</a><a href="#sermons">Sermons</a>
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="assets/img/logo.jpg" alt="CDMI logo" width="56" height="56" loading="lazy" />
+          <p>Christian Discipleship Ministries International<br />Plot 3A/3 Hesketh Bell Rd, Kololo, Kampala</p>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <a href="#new">I'm New</a><a href="#gatherings">Gatherings</a><a href="#locations">Locations</a>
+        </div>
+        <div>
+          <h4>Grow</h4>
+          <a href="#ministries">Ministries</a><a href="#discipleship">Discipleship School</a><a href="#events">Events</a><a href="#sermons">Sermons</a>
+        </div>
+        <div>
+          <h4>Follow</h4>
+          <a href="https://www.youtube.com/@MichaelKimuli" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.instagram.com/cdmi_church/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/search/top?q=CDMI%20Church%20Kololo" target="_blank" rel="noopener">Facebook</a>
+        </div>
       </div>
-      <div>
-        <h5>Follow</h5>
-        <a href="https://www.youtube.com/@MichaelKimuli" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.instagram.com/cdmi_church/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.facebook.com/search/top?q=CDMI%20Church%20Kololo" target="_blank" rel="noopener">Facebook</a>
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> CDMI Church</span>
+        <span>Kololo, Kampala</span>
       </div>
-    </div>
-    <div class="container footer__bottom">
-      <span>© <span id="year">2026</span> CDMI Church. All rights reserved.</span>
-      <span>Teaching the whole truth. Delivering the captives. Making disciples.</span>
     </div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <!-- Ministry detail drawer -->
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer__backdrop" data-close></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <button class="drawer__close" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <img id="drawerImg" class="drawer__img" alt="" />
+      <div class="drawer__body">
+        <p class="kicker" id="drawerNum"></p>
+        <h2 id="drawerTitle" class="h2"></h2>
+        <p class="drawer__tag" id="drawerTag"></p>
+        <div id="drawerText"></div>
+        <div id="drawerProgs"></div>
+        <div class="drawer__nav">
+          <button class="btn btn--ghost btn--sm" id="drawerPrev">← Previous</button>
+          <button class="btn btn--ghost btn--sm" id="drawerNext">Next →</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
   <script src="assets/data.js"></script>
-  <script src="main.js"></script>
+  <script src="main.js" defer></script>
 </body>
 </html>
