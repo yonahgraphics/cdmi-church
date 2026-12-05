@@ -1,10 +1,11 @@
 /* CDMI Church: shared behaviour for every page. No animation libraries.
-   Edit the conference date here and in index.html. */
+   Edit the conference dates here, in index.html and in assets/layout.js. */
 (() => {
   "use strict";
 
-  // Annual Prayer Conference: Sunday 20 Dec 2026, 09:00 EAT (06:00 UTC)
-  const CONFERENCE = Date.UTC(2026, 11, 20, 6, 0, 0);
+  // Prayer Conference 2026: Mon 7 Dec 08:00 EAT (05:00 UTC) to the end of Fri 11 Dec
+  const CONFERENCE = Date.UTC(2026, 11, 7, 5, 0, 0);
+  const CONFERENCE_END = Date.UTC(2026, 11, 11, 21, 0, 0);
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -14,6 +15,7 @@
   const DEPTS = window.CDMI_DEPARTMENTS || [];
   const EVENTS = window.CDMI_EVENTS || [];
   const LOCS = window.CDMI_LOCATIONS || [];
+  const PHONES = window.CDMI_PHONES || [];
 
   /* ---------- One shared, frame-throttled scroll handler ---------- */
   const onScroll = [];
@@ -68,11 +70,12 @@
   const cd = $("[data-countdown]");
   const days = $("[data-days]");
   function tick() {
-    const diff = CONFERENCE - Date.now();
+    const now = Date.now(), diff = CONFERENCE - now;
     if (diff <= 0) {
-      cd && cd.classList.add("is-done");
-      if (days) days.textContent = "";
-      return false;
+      const live = now < CONFERENCE_END;
+      if (cd) { cd.classList.add("is-done"); cd.dataset.state = live ? "live" : "over"; }
+      if (days) days.textContent = live ? "· Happening now" : "";
+      return live;
     }
     const d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24, m = Math.floor(diff / 6e4) % 60;
     if (cd) {
@@ -133,7 +136,7 @@
       $$("button", dots).forEach((b, k) => b.setAttribute("aria-selected", String(k === i)));
       const t = (l.times || []).map(([a, b]) => `${a}: ${b}`).join(" · ");
       info.textContent = l.id === "online" ? l.address : `${l.address}${t ? ". " + t : ""}`;
-      link.href = l.link || `locations.html#${l.id}`;
+      link.href = l.link || `family.html#${l.id}`;
       if (l.link) { link.target = "_blank"; link.rel = "noopener"; link.textContent = "Watch live"; }
       else { link.removeAttribute("target"); link.textContent = `Visit ${l.name}`; }
     };
@@ -151,16 +154,14 @@
   if (locList) {
     locList.innerHTML = LOCS.map((l) => `
       <article class="loc reveal" id="${esc(l.id)}">
-        <div class="loc__media">${l.map
-          ? `<iframe title="Map of CDMI ${esc(l.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(l.map)}&output=embed"></iframe>`
-          : `<img src="${esc(l.img)}" alt="" loading="lazy" />`}</div>
+        <div class="loc__media"><img src="${esc(l.img)}" alt="CDMI ${esc(l.name)}" loading="lazy" /></div>
         <div class="loc__body">
           <span class="pill">${esc(l.label)}</span>
           <h2 class="h1">${esc(l.name)}</h2>
           <p class="loc__addr">${esc(l.address)}</p>
           ${l.times && l.times.length
             ? `<dl class="loc__times">${l.times.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`
-            : `<p class="muted">Service times coming soon. Message us for details.</p>`}
+            : `<p class="muted">Service times coming soon. Call ${esc(PHONES[0] || "us")} for details.</p>`}
           <div class="btn-row">${l.link
             ? `<a class="btn btn--dark" href="${esc(l.link)}" target="_blank" rel="noopener">Watch live</a>`
             : `<a class="btn btn--dark" href="${esc(l.directions)}" target="_blank" rel="noopener">Get directions</a>`}</div>

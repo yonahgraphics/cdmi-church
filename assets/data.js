@@ -61,7 +61,7 @@ window.CDMI_DEPARTMENTS = [
     ]
   },
   {
-    id: "youth", name: "Youth Ministry", img: "assets/img/fellowship.jpg",
+    id: "youth", name: "Youth Ministry", img: "assets/img/camp-worship.jpg",
     tagline: "Ages 13 to 30. The church of today.",
     text: [
       "Worship nights, discipleship, leadership training and outreach for young people ready to live on purpose.",
@@ -132,7 +132,7 @@ window.CDMI_DEPARTMENTS = [
     ]
   },
   {
-    id: "care", name: "Care-rings", img: "assets/img/care.jpg",
+    id: "care", name: "Care-rings", img: "assets/img/carering-kololo.jpg",
     tagline: "No one walks alone here.",
     text: [
       "Care-rings are small groups across the church. Everyone is known by name, prayed for and supported when life gets hard.",
@@ -151,7 +151,7 @@ window.CDMI_EVENTS = [
   { name: "Women’s Conference", by: "Women’s Ministry", dept: "women", img: "assets/img/yt-n896xRjB2Ww.jpg" },
   { name: "Pastors’ Wives Conference", by: "Women’s Ministry", dept: "women", img: "assets/img/women-fellowship.jpg" },
   { name: "Men’s Conference", by: "Men’s Ministry", dept: "men", img: "assets/img/live-4oMZBjtEei0.jpg" },
-  { name: "Addicted to Jesus Youth Camp", by: "Youth Ministry", dept: "youth", img: "assets/img/fellowship.jpg" },
+  { name: "Addicted to Jesus Youth Camp", by: "Youth Ministry", dept: "youth", img: "assets/img/camp-prayer.jpg" },
   { name: "Bridging the Generational Gap", by: "Youth Ministry", dept: "youth", img: "assets/img/generations.jpg" },
   { name: "Ignite Worship Night", by: "Worship Ministry", dept: "worship", img: "assets/img/live-yn3N_pPrTQM.jpg" },
   { name: "Hymn Experience", by: "Worship Ministry", dept: "worship", img: "assets/img/worship-guitar.jpg" },
@@ -161,29 +161,40 @@ window.CDMI_EVENTS = [
 
 /* Locations. Add a new branch here and it appears in the menu, the home page
    rotator and the Locations page. Leave `times` empty if not confirmed yet. */
+/* Contact numbers (from the Prayer Conference 2026 flyer). */
+window.CDMI_PHONES = ["+256 772 419 501", "+256 704 409 126", "+256 767 609 118"];
+
+/* The CDMI Family: every branch, in alphabetical order, then online.
+   A new entry shows up in the menu, the home rotator, the footer and the CDMI Family page. */
 window.CDMI_LOCATIONS = [
   {
-    id: "kololo", name: "Kololo", label: "Headquarters",
+    id: "kololo", name: "Kololo", label: "Branch",
     area: "Kampala",
-    address: "Plot 3A/3 Hesketh Bell Road, Kololo, Kampala, Uganda",
+    address: "Plot 3A/3 Hesketh Bell Road, Kololo, Kampala",
     img: "assets/img/live-lYVuG-ulbSM.jpg",
     times: [["First service", "Sunday 8:00am to 10:00am"], ["Second service", "Sunday 10:00am to 1:00pm"]],
-    map: "CDMI Church Kololo, Hesketh Bell Road, Kampala",
     directions: "https://www.google.com/maps/search/?api=1&query=CDMI+Church+Kololo+Hesketh+Bell+Road+Kampala"
   },
   {
     id: "mulawa", name: "Mulawa", label: "Branch",
     area: "Wakiso",
-    address: "Mulawa, Wakiso, Uganda",
-    img: "assets/img/church.jpg",
+    address: "Mulawa, Wakiso",
+    img: "assets/img/branch-mulawa.jpg",
     times: [],
-    map: "Mulawa, Uganda",
-    directions: "https://www.google.com/maps/search/?api=1&query=Mulawa+Uganda"
+    directions: "https://www.google.com/maps/search/?api=1&query=Mulawa+Wakiso+Uganda"
+  },
+  {
+    id: "namungoona", name: "Namungoona", label: "Branch",
+    area: "Kampala",
+    address: "Namungoona, Kampala",
+    img: "assets/img/branch-namungoona.jpg",
+    times: [],
+    directions: "https://www.google.com/maps/search/?api=1&query=Namungoona+Kampala+Uganda"
   },
   {
     id: "online", name: "Online", label: "Live stream",
     area: "YouTube",
-    address: "Watch every Sunday service live on the CDMI YouTube channel.",
+    address: "Watch Sunday services live on the CDMI YouTube channel.",
     img: "assets/img/yt-2GweiW5qXbk.jpg",
     times: [["Live", "Sunday services and Lunch Hour Fellowship"]],
     link: "https://www.youtube.com/@MichaelKimuli"

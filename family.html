@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CDMI Family | CDMI Church</title>
+  <meta name="description" content="The CDMI family: branches in Kololo, Mulawa and Namungoona, care rings in every branch, the Addicted to Jesus youth camp and Sunday services online." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="assets/data.js?v=3"></script>
+</head>
+<body>
+  <script src="assets/layout.js?v=3" data-part="header"></script>
+
+  <main id="main">
+
+    <section class="pagehead">
+      <div class="wrap">
+        <p class="kicker">CDMI Family</p>
+        <h1 class="display">Three branches. One family.</h1>
+        <p class="lead">CDMI meets in Kololo, Mulawa and Namungoona, and online every Sunday. Every branch has care rings, so you can belong to a small group as well as a congregation.</p>
+        <nav class="jump" aria-label="On this page">
+          <a href="#branches">Branches</a>
+          <a href="#care-rings">Care Rings</a>
+          <a href="#youth-camp">Youth Camp</a>
+          <a href="#online">Online</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Branches and online: rendered from CDMI_LOCATIONS in assets/data.js -->
+    <section class="section section--flush" id="branches">
+      <div class="wrap">
+        <div class="loclist" id="locList"></div>
+      </div>
+    </section>
+
+    <!-- Care rings -->
+    <section class="section section--grey" id="care-rings">
+      <div class="wrap">
+        <div class="head head--row reveal">
+          <div>
+            <p class="kicker">Care Rings</p>
+            <h2 class="h1">Smaller circles inside a big family.</h2>
+            <p class="lead">Care rings are the small groups of CDMI, and every branch has them. In a care ring you pray together, study the Word and look out for one another.</p>
+          </div>
+          <a class="btn btn--dark" href="tel:+256772419501">Call to join a ring</a>
+        </div>
+        <div class="gallery">
+          <figure class="reveal"><img src="assets/img/carering-kololo.jpg" alt="A care ring meeting at CDMI Kololo" loading="lazy" /><figcaption>Kololo</figcaption></figure>
+          <figure class="reveal"><img src="assets/img/carering-sunday.jpg" alt="Children holding welcome signs on Carering Sunday at CDMI Mulawa" loading="lazy" /><figcaption>Mulawa</figcaption></figure>
+          <figure class="reveal"><img src="assets/img/carering-namungoona.jpg" alt="Care ring leaders at CDMI Namungoona" loading="lazy" /><figcaption>Namungoona</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Youth camp -->
+    <section class="section section--dark" id="youth-camp">
+      <div class="wrap split split--wide">
+        <div class="camp__media reveal">
+          <img src="assets/img/camp-worship.jpg" alt="Young people worshipping at the Addicted to Jesus youth camp" loading="lazy" />
+          <img src="assets/img/camp-prayer.jpg" alt="A young man kneeling in prayer at youth camp" loading="lazy" />
+        </div>
+        <div class="split__body reveal">
+          <p class="kicker kicker--sun">Youth Camp</p>
+          <h2 class="h1">Addicted to Jesus.</h2>
+          <p class="lead">Our youth camp is five days of worship, prayer and the Word for young people from every branch. The 2026 camp theme was Consumed.</p>
+          <div class="btn-row" style="margin-top:28px">
+            <a class="btn btn--light" href="index.html#conference">Youth session, 7 to 8 Dec</a>
+            <a class="btn btn--glass" href="ministries.html">Youth ministry</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section">
+      <div class="wrap">
+        <article class="place--more reveal">
+          <div>
+            <h2 class="h2">Want to visit a branch?</h2>
+            <p>Call us and we will help you find your nearest branch and a care ring to join.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--light" href="tel:+256772419501">+256 772 419 501</a>
+            <a class="btn btn--glass" href="tel:+256704409126">+256 704 409 126</a>
+            <a class="btn btn--glass" href="tel:+256767609118">+256 767 609 118</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/layout.js?v=3" data-part="footer"></script>
+  <script src="main.js?v=3" defer></script>
+</body>
+</html>
