@@ -14,6 +14,7 @@
   const LIVE = `${YT}/streams`;
   const IG = "https://www.instagram.com/cdmi_church/";
   const FB = "https://www.facebook.com/search/top?q=CDMI%20Church%20Uganda";
+  const OVER = document.documentElement.classList.contains("event-over");
   const page = (location.pathname.split("/").pop() || "index.html").replace(".html", "") || "index";
 
   const MENU = [
@@ -28,7 +29,7 @@
       ["All Ministries", "ministries.html", "Twelve teams to belong to"],
       ["Events", "ministries.html#events", "Conferences, camps and nights of worship"],
       ["Gatherings", "new.html#gatherings", "Sunday service, prayer and fellowship"],
-      ["Prayer Conference", "index.html#conference", "7 to 11 December 2026"]
+      ...(OVER ? [] : [["Prayer Conference", "index.html#conference", "7 to 11 December 2026"]])
     ]},
     { label: "CDMI Family", id: "family", items: [
       ...BRANCHES.map((l) => [l.name, `family.html#${l.id}`, `${l.label} · ${l.area}`]),
@@ -63,14 +64,14 @@
 
     return `
 <a class="skip" href="#main">Skip to content</a>
-<div class="topbar">
+${OVER ? "" : `<div class="topbar">
   <a href="index.html#conference" class="topbar__link">
     <span class="topbar__dot" aria-hidden="true"></span>
     <b>Prayer Conference 2026</b>
     <span class="topbar__meta">7 to 11 December · Free entry <span data-days></span></span>
     <span aria-hidden="true">→</span>
   </a>
-</div>
+</div>`}
 <header class="header" id="header">
   <div class="header__inner">
     <a href="index.html" class="brand" aria-label="CDMI Church home">
@@ -124,7 +125,7 @@
         <h4>Quick links</h4>
         <a href="new.html">I'm New</a>
         <a href="sermons.html">Sermons</a>
-        <a href="index.html#conference">Prayer Conference</a>
+        ${OVER ? "" : '<a href="index.html#conference">Prayer Conference</a>'}
         <a href="about.html">Our Story</a>
       </div>
       <div>

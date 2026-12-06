@@ -1,3 +1,12 @@
+/* Prayer Conference 2026, in Uganda time (EAT, UTC+3).
+   Once it ends, anything marked data-event hides itself and anything marked
+   data-event-after shows instead, so the site tidies up on its own. */
+window.CDMI_EVENT = {
+  start: Date.parse("2026-12-07T08:00:00+03:00"), // Mon 7 Dec, 8:00am
+  end: Date.parse("2026-12-12T00:00:00+03:00")    // end of Fri 11 Dec
+};
+if (Date.now() >= window.CDMI_EVENT.end) document.documentElement.classList.add("event-over");
+
 /* CDMI departments, ministries and signature events.
    Edit the text here; the page renders cards, the detail drawer and the events list from it. */
 window.CDMI_DEPARTMENTS = [

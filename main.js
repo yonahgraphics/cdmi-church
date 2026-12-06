@@ -1,11 +1,10 @@
 /* CDMI Church: shared behaviour for every page. No animation libraries.
-   Edit the conference dates here, in index.html and in assets/layout.js. */
+   Conference dates are CDMI_EVENT in assets/data.js (plus the date text in index.html and assets/layout.js). */
 (() => {
   "use strict";
 
-  // Prayer Conference 2026: Mon 7 Dec 08:00 EAT (05:00 UTC) to the end of Fri 11 Dec
-  const CONFERENCE = Date.UTC(2026, 11, 7, 5, 0, 0);
-  const CONFERENCE_END = Date.UTC(2026, 11, 11, 21, 0, 0);
+  // Prayer Conference: dates in Uganda time, set in assets/data.js
+  const { start: CONFERENCE = 0, end: CONFERENCE_END = 0 } = window.CDMI_EVENT || {};
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
