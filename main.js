@@ -78,17 +78,23 @@
       if (days) days.textContent = live ? "· Happening now" : "";
       return live;
     }
-    const d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24, m = Math.floor(diff / 6e4) % 60;
+    const d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24, m = Math.floor(diff / 6e4) % 60, s = Math.floor(diff / 1e3) % 60;
     if (cd) {
       $('[data-u="d"]', cd).textContent = pad(d);
       $('[data-u="h"]', cd).textContent = pad(h);
       $('[data-u="m"]', cd).textContent = pad(m);
+      $('[data-u="s"]', cd).textContent = pad(s);
     }
-    if (days) days.textContent = d > 0 ? `· ${d} day${d === 1 ? "" : "s"} to go` : "· Today";
+    if (days) {
+      // Count calendar days in Kampala, so the evening before reads "Tomorrow", not "Today"
+      const ymd = (t) => Date.parse(new Date(t).toLocaleDateString("en-CA", { timeZone: "Africa/Kampala" }));
+      const n = Math.round((ymd(CONFERENCE) - ymd(now)) / 864e5);
+      days.textContent = n > 1 ? `· ${n} days to go` : n === 1 ? "· Tomorrow" : "· Today";
+    }
     return true;
   }
   if (tick()) {
-    const timer = setInterval(() => { if (!document.hidden && !tick()) clearInterval(timer); }, 15000);
+    const timer = setInterval(() => { if (!document.hidden && !tick()) clearInterval(timer); }, 1000);
   }
 
   /* ---------- Hero video: pause when off screen, skip when motion is reduced ---------- */
