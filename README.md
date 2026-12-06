@@ -15,6 +15,7 @@ A static site with no build step and no animation libraries. Motion is kept to s
 ## Editing
 - **Header, menus and footer:** `assets/layout.js` (shared by every page).
 - **Branches:** `CDMI_LOCATIONS` in `assets/data.js`. A new entry shows up in the menu, the home rotator, the footer and the CDMI Family page.
+- **WhatsApp button:** `CDMI_WHATSAPP` in `assets/data.js` (digits only, with country code). Leave it empty to hide the button.
 - **Phone numbers:** `CDMI_PHONES` in `assets/data.js` (footer). They are also written out in `index.html` and `family.html`.
 - **Ministries and events:** `assets/data.js`.
 - **Conference dates:** `CDMI_EVENT` at the top of `assets/data.js`, in Uganda time. The countdown counts to `start`. After `end`, the site tidies itself up: the top banner, the menu and footer links, the home page section and anything else marked `data-event` disappear, and text marked `data-event-after` (for example "We celebrated..." on the About page) appears. For next year, change the dates there, plus the date text in `index.html` and `assets/layout.js`, and the flyer `assets/img/prayer-conf-2026.jpg`.
