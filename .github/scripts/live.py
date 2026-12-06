@@ -41,9 +41,16 @@ def details(url):
     page = get(url)
     m = re.search(r"ytInitialPlayerResponse\s*=\s*", page)
     if not m:
+        if "--debug" in sys.argv:
+            t = re.search(r"<title>(.*?)</title>", page, re.S)
+            c = re.search(r'rel="canonical" href="([^"]*)"', page)
+            print("no player on", url, "| title:", t and t.group(1)[:80], "| canonical:", c and c.group(1), "| bytes:", len(page))
         return None
     data, _ = json.JSONDecoder().raw_decode(page, m.end())
     d = data.get("videoDetails") or {}
+    if "--debug" in sys.argv:
+        ps = data.get("playabilityStatus") or {}
+        print(url, "->", d.get("videoId"), "isLive:", d.get("isLive"), "upcoming:", d.get("isUpcoming"), "status:", ps.get("status"), ps.get("reason"))
     return d if d.get("channelId") == CHANNEL else None
 
 
