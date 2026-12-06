@@ -199,6 +199,6 @@ window.CDMI_LOCATIONS = [
     address: "Watch Sunday services live on the CDMI YouTube channel.",
     img: "assets/img/yt-2GweiW5qXbk.jpg",
     times: [["Live", "Sunday services and Lunch Hour Fellowship"]],
-    link: "https://www.youtube.com/@MichaelKimuli"
+    link: "https://www.youtube.com/@MichaelKimuli/streams"
   }
 ];

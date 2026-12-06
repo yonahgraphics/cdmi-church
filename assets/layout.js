@@ -11,6 +11,7 @@
   const EMAIL = window.CDMI_EMAIL || "";
   const tel = (p) => `tel:${p.replace(/\s/g, "")}`;
   const YT = "https://www.youtube.com/@MichaelKimuli";
+  const LIVE = `${YT}/streams`;
   const IG = "https://www.instagram.com/cdmi_church/";
   const FB = "https://www.facebook.com/search/top?q=CDMI%20Church%20Uganda";
   const page = (location.pathname.split("/").pop() || "index.html").replace(".html", "") || "index";
@@ -78,7 +79,7 @@
     </a>
     <nav aria-label="Main"><ul class="nav">${nav}</ul></nav>
     <div class="header__actions">
-      <a href="${YT}" target="_blank" rel="noopener" class="btn btn--ghost btn--sm header__live" data-watch>Watch live</a>
+      <a href="${LIVE}" target="_blank" rel="noopener" class="btn btn--ghost btn--sm header__live" data-watch>Watch live</a>
       <a href="family.html" class="btn btn--dark btn--sm header__visit">Plan a visit</a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button>
     </div>
@@ -88,7 +89,7 @@
   <nav aria-label="Mobile">${mobile}</nav>
   <div class="btn-row">
     <a href="family.html" class="btn btn--dark">Plan a visit</a>
-    <a href="${YT}" target="_blank" rel="noopener" class="btn btn--ghost" data-watch>Watch live</a>
+    <a href="${LIVE}" target="_blank" rel="noopener" class="btn btn--ghost" data-watch>Watch live</a>
   </div>
 </div>`;
   }
