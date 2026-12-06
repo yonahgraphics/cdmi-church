@@ -19,7 +19,7 @@ A static site with no build step and no animation libraries. Motion is kept to s
 - **Ministries and events:** `assets/data.js`.
 - **Conference dates:** `CONFERENCE` and `CONFERENCE_END` near the top of `main.js`, plus the date text in `index.html` and `assets/layout.js`. The flyer is `assets/img/prayer-conf-2026.jpg`.
 - **After editing CSS or JS:** bump the `?v=` number on `styles.css`, `main.js`, `assets/data.js` and `assets/layout.js` in every page, so browsers fetch the new files instead of an old cached copy.
-- **Sermons:** the featured video in `index.html` and `sermons.html`.
+- **Sermons:** the featured video in `index.html` and `sermons.html` updates itself. A GitHub Action (`.github/workflows/live.yml`) checks the YouTube channel every 2 minutes and writes `assets/live.json`. When a stream is on, the player and every "Watch live" button switch to "Live now". Otherwise the player shows the newest video. The video written in the HTML is only a fallback. The Action commits "Update live status" when something changes, so run `git pull` before editing.
 - **Hero video:** `assets/video/hero-3.mp4` (desktop, 1280x720) and `hero-3-sm.mp4` (phones, 540x960). A 38-second loop of 19 scenes: Ap. Kimuli, Pr. Tamale and Pr. Solomon preaching, Prayer Conference choirs, youth camp moments and three photos. Film grain is a CSS overlay (`assets/img/grain.png`), not baked into the video. Keep each file under about 4 MB, and give a replacement a new file name so browsers do not show the cached one.
 - **Dark mode:** colours are CSS variables at the top of `styles.css`, with a dark set under `[data-theme="dark"]`. The theme button is added by `assets/layout.js`.
 

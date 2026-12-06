@@ -391,6 +391,13 @@ body.is-locked { overflow: hidden; }
 .featured__player:hover .play { transform: scale(1.08); }
 .featured__info .h1 { margin-bottom: 12px; }
 .featured__info .btn-row { margin-top: 28px; }
+
+/* Live now: set by main.js from assets/live.json */
+.live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e5252a; margin-right: 8px; vertical-align: middle; animation: live-pulse 1.6s ease-in-out infinite; }
+.featured__info .kicker .live-dot { margin-top: -2px; }
+.btn.is-live { gap: 0; }
+@keyframes live-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
 @media (max-width: 860px) { .featured { grid-template-columns: 1fr; } }
 
 /* ---------- 20 years ---------- */

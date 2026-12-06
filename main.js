@@ -313,6 +313,36 @@
     }, { once: true });
   }
 
+  /* ---------- Live now and latest message ----------
+     assets/live.json is rewritten every 2 minutes by .github/workflows/live.yml.
+     When a stream is on, "Watch live" buttons turn into "Live now" and the
+     featured player shows the stream. Otherwise it shows the newest video. */
+  fetch(`assets/live.json?t=${Math.floor(Date.now() / 60000)}`, { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      if (!d) return;
+      if (d.live) {
+        $$("[data-watch]").forEach((a) => {
+          a.href = `https://www.youtube.com/watch?v=${d.live.id}`;
+          a.classList.add("is-live");
+          a.innerHTML = '<span class="live-dot" aria-hidden="true"></span>Live now';
+        });
+      }
+      const v = d.live || d.latest;
+      if (!featured || !v || !featured.querySelector("img")) return;
+      if (!d.live && v.id === featured.dataset.id) return;
+      const info = featured.nextElementSibling;
+      const when = d.live ? "On air now"
+        : v.date ? new Date(v.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Kampala" }) : "";
+      featured.dataset.id = v.id;
+      featured.setAttribute("aria-label", `Play ${v.title}`);
+      featured.querySelector("img").src = v.thumb;
+      info.querySelector(".kicker").innerHTML = d.live ? '<span class="live-dot" aria-hidden="true"></span>Live now' : "Latest message";
+      info.querySelector(".h1").textContent = v.title;
+      info.querySelector(".muted").textContent = [v.by, when].filter(Boolean).join(" · ");
+    })
+    .catch(() => {});
+
   /* ---------- Reveal on scroll ---------- */
   const reveals = $$(".reveal");
   if ("IntersectionObserver" in window && !REDUCED) {

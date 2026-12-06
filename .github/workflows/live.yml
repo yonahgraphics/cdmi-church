@@ -1,0 +1,39 @@
+# Keeps assets/live.json in step with the YouTube channel.
+# One run checks every 2 minutes for just under 6 hours (the GitHub job limit).
+# The hourly schedule queues the next run, which starts as soon as the current
+# one ends, so checking never stops. It only commits when something changed.
+name: Live status
+
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-status
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every 2 minutes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          end=$((SECONDS + 350 * 60))
+          while [ "$SECONDS" -lt "$end" ]; do
+            start=$SECONDS
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 .github/scripts/live.py || true
+            if ! git diff --quiet -- assets/live.json; then
+              git commit -q -m "Update live status" -- assets/live.json
+              git push -q origin HEAD:main || echo "Push failed, will retry next check"
+            fi
+            sleep $((120 - (SECONDS - start) > 5 ? 120 - (SECONDS - start) : 5))
+          done
