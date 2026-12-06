@@ -2,56 +2,38 @@
 """Check the CDMI YouTube channel and write assets/live.json for the site.
 
 live:   the stream that is on air now, or null.
-latest: the newest finished video, shown as "Latest message".
+latest: the newest finished stream, shown as "Latest message".
 
+Everything comes from one page, the channel's Live tab. YouTube blocks
+watch pages and the RSS feed from GitHub's servers but serves this tab.
 If YouTube cannot be reached the file is left as it is, so a network
 hiccup never takes the live player down."""
 import json
 import re
 import sys
 import urllib.request
-from html import unescape
+from datetime import datetime, timedelta, timezone
 
 CHANNEL = "UCi8S2jBU5jWRxl4gEAa2TiA"  # youtube.com/@MichaelKimuli
+URL = f"https://www.youtube.com/channel/{CHANNEL}/streams"
 OUT = "assets/live.json"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
     "Accept-Language": "en-US,en;q=0.9",
     "Cookie": "CONSENT=YES+1; SOCS=CAI",
 }
+UNITS = {"s": 1, "m": 60, "h": 3600, "d": 86400, "w": 604800, "mo": 2592000, "y": 31536000}
 
 
-def get(url):
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return r.read().decode("utf-8", "replace")
-
-
-def exists(url):
-    try:
-        req = urllib.request.Request(url, headers=HEADERS, method="HEAD")
-        with urllib.request.urlopen(req, timeout=10) as r:
-            return r.status == 200
-    except Exception:
-        return False
-
-
-def details(url):
-    """videoDetails from a YouTube page, or None when the page has no video."""
-    page = get(url)
-    m = re.search(r"ytInitialPlayerResponse\s*=\s*", page)
-    if not m:
-        if "--debug" in sys.argv:
-            t = re.search(r"<title>(.*?)</title>", page, re.S)
-            c = re.search(r'rel="canonical" href="([^"]*)"', page)
-            print("no player on", url, "| title:", t and t.group(1)[:80], "| canonical:", c and c.group(1), "| bytes:", len(page))
-        return None
-    data, _ = json.JSONDecoder().raw_decode(page, m.end())
-    d = data.get("videoDetails") or {}
-    if "--debug" in sys.argv:
-        ps = data.get("playabilityStatus") or {}
-        print(url, "->", d.get("videoId"), "isLive:", d.get("isLive"), "upcoming:", d.get("isUpcoming"), "status:", ps.get("status"), ps.get("reason"))
-    return d if d.get("channelId") == CHANNEL else None
+def walk(o, key):
+    if isinstance(o, dict):
+        if key in o:
+            yield o[key]
+        for v in o.values():
+            yield from walk(v, key)
+    elif isinstance(o, list):
+        for v in o:
+            yield from walk(v, key)
 
 
 def clean(title):
@@ -65,17 +47,55 @@ def clean(title):
     return (m.group(1).strip(), m.group(2).strip()) if m else (t, "")
 
 
-def thumb(vid, live=False):
-    suffix = "_live" if live else ""
-    url = f"https://i.ytimg.com/vi/{vid}/maxresdefault{suffix}.jpg"
-    return url if exists(url) else f"https://i.ytimg.com/vi/{vid}/hqdefault{suffix}.jpg"
+def ago(text):
+    """'Streamed 1d ago' / 'Streamed 5 hours ago' -> ISO time, roughly."""
+    m = re.search(r"(\d+)\s*(mo|[smhdwy])", text or "")
+    secs = int(m.group(1)) * UNITS[m.group(2)] if m else 0
+    return (datetime.now(timezone.utc) - timedelta(seconds=secs)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def item(vid, raw_title, live=False, date=""):
-    title, by = clean(raw_title)
-    out = {"id": vid, "title": title, "by": by, "thumb": thumb(vid, live)}
-    if date:
-        out["date"] = date
+def streams():
+    req = urllib.request.Request(URL, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=20) as r:
+        page = r.read().decode("utf-8", "replace")
+    m = re.search(r"ytInitialData\s*=\s*", page)
+    data, _ = json.JSONDecoder().raw_decode(page, m.end())
+    for lv in walk(data, "lockupViewModel"):
+        if lv.get("contentType") != "LOCKUP_CONTENT_TYPE_VIDEO":
+            continue
+        md = lv["metadata"]["lockupMetadataViewModel"]
+        badges = list(walk(lv.get("contentImage", {}), "thumbnailBadgeViewModel"))
+        parts = [p["text"]["content"] for row in walk(md, "metadataParts") for p in row if "text" in p]
+        yield {
+            "id": lv["contentId"],
+            "title": md["title"]["content"],
+            "live": any(b.get("badgeStyle") == "THUMBNAIL_OVERLAY_BADGE_STYLE_LIVE" for b in badges),
+            "length": next((b["text"] for b in badges if re.fullmatch(r"(\d+:)?\d+:\d\d", b.get("text", ""))), ""),
+            "when": parts[-1] if parts else "",
+        }
+
+
+def thumb(vid, live):
+    """Largest thumbnail YouTube has for this video."""
+    s = "_live" if live else ""
+    url = f"https://i.ytimg.com/vi/{vid}/maxresdefault{s}.jpg"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=10) as r:
+            if r.status == 200:
+                return url
+    except Exception:
+        pass
+    return f"https://i.ytimg.com/vi/{vid}/hqdefault{s}.jpg"
+
+
+def item(v, live, prev):
+    if prev and prev.get("id") == v["id"]:
+        return prev
+    title, by = clean(v["title"])
+    out = {"id": v["id"], "title": title, "by": by,
+           "thumb": thumb(v["id"], live)}
+    if not live:
+        out["date"] = ago(v["when"])
     return out
 
 
@@ -84,44 +104,29 @@ def main():
         with open(OUT) as f:
             old = json.load(f)
     except Exception:
-        old = {"live": None, "latest": None}
+        old = {}
 
     try:
-        # Live now?
-        d = details(f"https://www.youtube.com/channel/{CHANNEL}/live")
-        live = None
-        if d and d.get("isLive") and not d.get("isUpcoming"):
-            prev = old.get("live") or {}
-            live = prev if prev.get("id") == d["videoId"] else item(d["videoId"], d.get("title", ""), live=True)
-
-        # Newest finished video from the channel feed
-        feed = get(f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL}")
-        prev = old.get("latest") or {}
-        latest = prev or None
-        for e in re.findall(r"<entry>(.*?)</entry>", feed, re.S)[:8]:
-            vid = re.search(r"<yt:videoId>(.*?)</yt:videoId>", e).group(1)
-            if live and vid == live["id"]:
-                continue
-            if vid == prev.get("id"):
-                break  # nothing newer than what we already show
-            v = details(f"https://www.youtube.com/watch?v={vid}")
-            # skip streams that are on air or scheduled, and anything under 3 minutes
-            if not v or v.get("isLive") or v.get("isUpcoming") or int(v.get("lengthSeconds") or 0) < 180:
-                continue
-            title = unescape(re.search(r"<title>(.*?)</title>", e).group(1))
-            date = re.search(r"<published>(.*?)</published>", e).group(1)
-            latest = item(vid, title, date=date)
-            break
+        vids = list(streams())[:15]
+        if not vids:
+            raise ValueError("no videos found on the Live tab")
     except Exception as err:
         print(f"YouTube check failed, keeping {OUT} as it is: {err}", file=sys.stderr)
         return
 
-    new = {"live": live, "latest": latest}
+    on = next((v for v in vids if v["live"]), None)
+    # newest finished stream at least 3 minutes long (skips scheduled and live ones)
+    done = next((v for v in vids if not v["live"] and v["length"].count(":") and
+                 (v["length"].count(":") == 2 or int(v["length"].split(":")[0]) >= 3)), None)
+    new = {
+        "live": item(on, True, old.get("live")) if on else None,
+        "latest": item(done, False, old.get("latest")) if done else old.get("latest"),
+    }
+    print("live:", on and on["title"], "| latest:", done and done["title"])
     if new != old:
         with open(OUT, "w") as f:
             json.dump(new, f, ensure_ascii=False, indent=2)
             f.write("\n")
-        print("live:", live and live["title"], "| latest:", latest and latest["title"])
 
 
 if __name__ == "__main__":
