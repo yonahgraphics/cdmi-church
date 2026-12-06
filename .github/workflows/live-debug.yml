@@ -5,5 +5,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 .github/scripts/live.py --debug; cat assets/live.json
-      - run: curl -sL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" "https://www.youtube.com/channel/UCi8S2jBU5jWRxl4gEAa2TiA/live" -o p.html -w "%{url_effective} %{http_code}\n"; grep -o '<title>[^<]*' p.html; grep -o 'rel="canonical" href="[^"]*"' p.html; grep -o '"isLive":[a-z]*\|"playabilityStatus":{"status":"[A-Z_]*"[^}]\{0,120\}' p.html | head -3
+      - run: python3 .github/scripts/live.py --debug
+      - run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          mkdir out
+          curl -sL -A "$UA" -H "Accept-Language: en" "https://www.youtube.com/channel/UCi8S2jBU5jWRxl4gEAa2TiA/live" -o out/live.html
+          curl -sL -A "$UA" -H "Accept-Language: en" "https://www.youtube.com/watch?v=EpCr-WMgD2I" -o out/watch.html
+          curl -sL -A "$UA" -H "Accept-Language: en" "https://www.youtube.com/embed/live_stream?channel=UCi8S2jBU5jWRxl4gEAa2TiA" -o out/embed.html
+          curl -sL -A "$UA" -H "Accept-Language: en" "https://www.youtube.com/@MichaelKimuli/streams" -o out/streams.html
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: pages, path: out }
