@@ -1,15 +1,10 @@
 {
-  "live": {
+  "live": null,
+  "latest": {
     "id": "RSVquf6Tu8c",
     "title": "Morning Dew",
     "by": "",
-    "thumb": "https://i.ytimg.com/vi/RSVquf6Tu8c/maxresdefault_live.jpg"
-  },
-  "latest": {
-    "id": "xz9dzgHPPHM",
-    "title": "Sunday Service",
-    "by": "Pastor Frank Ntale",
-    "thumb": "https://i.ytimg.com/vi/xz9dzgHPPHM/maxresdefault.jpg",
-    "date": "2026-12-06T10:43:14Z"
+    "thumb": "https://i.ytimg.com/vi/RSVquf6Tu8c/maxresdefault.jpg",
+    "date": "2026-12-07T02:53:34Z"
   }
 }
