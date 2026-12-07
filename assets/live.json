@@ -1,5 +1,10 @@
 {
-  "live": null,
+  "live": {
+    "id": "4BYIajERxok",
+    "title": "Day One",
+    "by": "",
+    "thumb": "https://i.ytimg.com/vi/4BYIajERxok/maxresdefault_live.jpg"
+  },
   "latest": {
     "id": "RSVquf6Tu8c",
     "title": "Morning Dew",
