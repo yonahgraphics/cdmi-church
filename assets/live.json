@@ -1,15 +1,10 @@
 {
-  "live": {
+  "live": null,
+  "latest": {
     "id": "qu8vPsZAbPk",
     "title": "Day Two",
     "by": "",
-    "thumb": "https://i.ytimg.com/vi/qu8vPsZAbPk/maxresdefault_live.jpg"
-  },
-  "latest": {
-    "id": "4BYIajERxok",
-    "title": "Day One",
-    "by": "",
-    "thumb": "https://i.ytimg.com/vi/4BYIajERxok/maxresdefault.jpg",
-    "date": "2026-12-07T14:52:53Z"
+    "thumb": "https://i.ytimg.com/vi/qu8vPsZAbPk/maxresdefault.jpg",
+    "date": "2026-12-08T15:31:07Z"
   }
 }
