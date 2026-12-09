@@ -1,5 +1,10 @@
 {
-  "live": null,
+  "live": {
+    "id": "ckKusLmwCKs",
+    "title": "Day Three",
+    "by": "",
+    "thumb": "https://i.ytimg.com/vi/ckKusLmwCKs/maxresdefault_live.jpg"
+  },
   "latest": {
     "id": "qu8vPsZAbPk",
     "title": "Day Two",
