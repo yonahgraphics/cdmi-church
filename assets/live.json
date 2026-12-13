@@ -1,15 +1,10 @@
 {
-  "live": {
+  "live": null,
+  "latest": {
     "id": "oSqzOTFj51E",
     "title": "Sunday Service",
     "by": "Pastor Ian Banner",
-    "thumb": "https://i.ytimg.com/vi/oSqzOTFj51E/maxresdefault_live.jpg"
-  },
-  "latest": {
-    "id": "_NGjuqY-F-U",
-    "title": "Celebrating 20 Years of cdmi",
-    "by": "Apostle Dr. Michael Kimuli",
-    "thumb": "https://i.ytimg.com/vi/_NGjuqY-F-U/maxresdefault.jpg",
-    "date": "2026-12-11T19:46:06Z"
+    "thumb": "https://i.ytimg.com/vi/oSqzOTFj51E/maxresdefault.jpg",
+    "date": "2026-12-13T10:09:27Z"
   }
 }
