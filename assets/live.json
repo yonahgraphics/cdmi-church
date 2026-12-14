@@ -1,15 +1,10 @@
 {
-  "live": {
+  "live": null,
+  "latest": {
     "id": "nb2m0_mtsAU",
     "title": "Morning Dew",
     "by": "",
-    "thumb": "https://i.ytimg.com/vi/nb2m0_mtsAU/maxresdefault_live.jpg"
-  },
-  "latest": {
-    "id": "oSqzOTFj51E",
-    "title": "Sunday Service",
-    "by": "Pastor Ian Banner",
-    "thumb": "https://i.ytimg.com/vi/oSqzOTFj51E/maxresdefault.jpg",
-    "date": "2026-12-13T10:09:27Z"
+    "thumb": "https://i.ytimg.com/vi/nb2m0_mtsAU/maxresdefault.jpg",
+    "date": "2026-12-14T02:56:00Z"
   }
 }
