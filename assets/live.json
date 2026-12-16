@@ -1,15 +1,10 @@
 {
-  "live": {
+  "live": null,
+  "latest": {
     "id": "_8TNRVNlHAQ",
     "title": "Midweek Evening Service",
     "by": "Apostle Dr. Michael Kimuli",
-    "thumb": "https://i.ytimg.com/vi/_8TNRVNlHAQ/maxresdefault_live.jpg"
-  },
-  "latest": {
-    "id": "OWM1GNs1Ml4",
-    "title": "Lunch Hour Service",
-    "by": "Apostle Dr. Michael Kimuli",
-    "thumb": "https://i.ytimg.com/vi/OWM1GNs1Ml4/maxresdefault.jpg",
-    "date": "2026-12-16T11:21:04Z"
+    "thumb": "https://i.ytimg.com/vi/_8TNRVNlHAQ/maxresdefault.jpg",
+    "date": "2026-12-16T18:28:16Z"
   }
 }
