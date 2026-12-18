@@ -1,15 +1,10 @@
 {
-  "live": {
+  "live": null,
+  "latest": {
     "id": "m_aR2t6nDxw",
     "title": "Friday evening Service",
-    "by": "Apostle Dr. MIchael Kimuli",
-    "thumb": "https://i.ytimg.com/vi/m_aR2t6nDxw/maxresdefault_live.jpg"
-  },
-  "latest": {
-    "id": "5KNb-o2CwY8",
-    "title": "Lunch Hour Service",
-    "by": "Apostle Dr. Michael Kimuli",
-    "thumb": "https://i.ytimg.com/vi/5KNb-o2CwY8/maxresdefault.jpg",
-    "date": "2026-12-18T10:48:49Z"
+    "by": "Elder Immaculate Ssenfuka",
+    "thumb": "https://i.ytimg.com/vi/m_aR2t6nDxw/maxresdefault.jpg",
+    "date": "2026-12-18T18:39:27Z"
   }
 }
