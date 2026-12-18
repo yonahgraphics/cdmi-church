@@ -1,5 +1,10 @@
 {
-  "live": null,
+  "live": {
+    "id": "bO0IO43tGdA",
+    "title": "Morning Dew",
+    "by": "",
+    "thumb": "https://i.ytimg.com/vi/bO0IO43tGdA/maxresdefault_live.jpg"
+  },
   "latest": {
     "id": "dG8sd8lHzjk",
     "title": "Lunch Hour Service",
