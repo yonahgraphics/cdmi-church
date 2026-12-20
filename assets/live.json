@@ -1,15 +1,10 @@
 {
-  "live": {
+  "live": null,
+  "latest": {
     "id": "Sa3DOq5-MHs",
     "title": "Sunday Service",
-    "by": "",
-    "thumb": "https://i.ytimg.com/vi/Sa3DOq5-MHs/maxresdefault_live.jpg"
-  },
-  "latest": {
-    "id": "stqYMJoj-7A",
-    "title": "Morning Dew",
-    "by": "",
-    "thumb": "https://i.ytimg.com/vi/stqYMJoj-7A/maxresdefault.jpg",
-    "date": "2026-12-20T03:03:33Z"
+    "by": "Elder Connie Rwabita",
+    "thumb": "https://i.ytimg.com/vi/Sa3DOq5-MHs/maxresdefault.jpg",
+    "date": "2026-12-20T09:45:17Z"
   }
 }
