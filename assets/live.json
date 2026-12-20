@@ -1,15 +1,10 @@
 {
-  "live": {
+  "live": null,
+  "latest": {
     "id": "stqYMJoj-7A",
     "title": "Morning Dew",
     "by": "",
-    "thumb": "https://i.ytimg.com/vi/stqYMJoj-7A/maxresdefault_live.jpg"
-  },
-  "latest": {
-    "id": "m_aR2t6nDxw",
-    "title": "Friday evening Service",
-    "by": "Elder Immaculate Ssenfuka",
-    "thumb": "https://i.ytimg.com/vi/m_aR2t6nDxw/maxresdefault.jpg",
-    "date": "2026-12-18T18:39:27Z"
+    "thumb": "https://i.ytimg.com/vi/stqYMJoj-7A/maxresdefault.jpg",
+    "date": "2026-12-20T03:03:33Z"
   }
 }
