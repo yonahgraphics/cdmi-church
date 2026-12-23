@@ -1,15 +1,10 @@
 {
-  "live": {
+  "live": null,
+  "latest": {
     "id": "XvcBWXr4wIA",
     "title": "Midweek Evening Service",
     "by": "Pastor Augustine Tamale",
-    "thumb": "https://i.ytimg.com/vi/XvcBWXr4wIA/maxresdefault_live.jpg"
-  },
-  "latest": {
-    "id": "_1Ct6CCzbWM",
-    "title": "Lunch Hour Service",
-    "by": "Apostle Dr. Michael Kimuli",
-    "thumb": "https://i.ytimg.com/vi/_1Ct6CCzbWM/maxresdefault.jpg",
-    "date": "2026-12-23T11:05:51Z"
+    "thumb": "https://i.ytimg.com/vi/XvcBWXr4wIA/maxresdefault.jpg",
+    "date": "2026-12-23T17:41:52Z"
   }
 }
