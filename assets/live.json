@@ -1,15 +1,10 @@
 {
-  "live": {
+  "live": null,
+  "latest": {
     "id": "_1Ct6CCzbWM",
     "title": "Lunch Hour Service",
     "by": "Apostle Dr. Michael Kimuli",
-    "thumb": "https://i.ytimg.com/vi/_1Ct6CCzbWM/maxresdefault_live.jpg"
-  },
-  "latest": {
-    "id": "oUy4nDQQf4g",
-    "title": "Lunch Hour Service",
-    "by": "Apostle Dr. Michael Kimuli",
-    "thumb": "https://i.ytimg.com/vi/oUy4nDQQf4g/maxresdefault.jpg",
-    "date": "2026-12-22T11:05:28Z"
+    "thumb": "https://i.ytimg.com/vi/_1Ct6CCzbWM/maxresdefault.jpg",
+    "date": "2026-12-23T11:05:51Z"
   }
 }
