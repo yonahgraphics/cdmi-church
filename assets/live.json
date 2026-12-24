@@ -1,15 +1,10 @@
 {
-  "live": {
+  "live": null,
+  "latest": {
     "id": "CeuBtrmB_No",
     "title": "Morning Dew",
     "by": "",
-    "thumb": "https://i.ytimg.com/vi/CeuBtrmB_No/maxresdefault_live.jpg"
-  },
-  "latest": {
-    "id": "XvcBWXr4wIA",
-    "title": "Midweek Evening Service",
-    "by": "Pastor Augustine Tamale",
-    "thumb": "https://i.ytimg.com/vi/XvcBWXr4wIA/maxresdefault.jpg",
-    "date": "2026-12-23T17:41:52Z"
+    "thumb": "https://i.ytimg.com/vi/CeuBtrmB_No/maxresdefault.jpg",
+    "date": "2026-12-24T03:06:11Z"
   }
 }
