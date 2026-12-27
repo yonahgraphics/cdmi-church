@@ -1,15 +1,10 @@
 {
-  "live": {
+  "live": null,
+  "latest": {
     "id": "wjn2_oY7xtQ",
     "title": "Sunday Service",
-    "by": "Ap.Dr. Michael Kimuli",
-    "thumb": "https://i.ytimg.com/vi/wjn2_oY7xtQ/maxresdefault_live.jpg"
-  },
-  "latest": {
-    "id": "hah3zym4xmw",
-    "title": "Christmas Family service",
-    "by": "Brother Samuel Tendo Kimuli",
-    "thumb": "https://i.ytimg.com/vi/hah3zym4xmw/maxresdefault.jpg",
-    "date": "2026-12-25T09:33:10Z"
+    "by": "Deacon Deo Ssempijja",
+    "thumb": "https://i.ytimg.com/vi/wjn2_oY7xtQ/maxresdefault.jpg",
+    "date": "2026-12-27T09:04:59Z"
   }
 }
