@@ -1,15 +1,10 @@
 {
-  "live": {
+  "live": null,
+  "latest": {
     "id": "1EbIJ_kNnmE",
     "title": "Lunch Hour Service",
     "by": "Apostle Dr. Michael Kimuli",
-    "thumb": "https://i.ytimg.com/vi/1EbIJ_kNnmE/maxresdefault_live.jpg"
-  },
-  "latest": {
-    "id": "wjn2_oY7xtQ",
-    "title": "Sunday Service",
-    "by": "Deacon Deo Ssempijja",
-    "thumb": "https://i.ytimg.com/vi/wjn2_oY7xtQ/maxresdefault.jpg",
-    "date": "2026-12-27T09:04:59Z"
+    "thumb": "https://i.ytimg.com/vi/1EbIJ_kNnmE/maxresdefault.jpg",
+    "date": "2026-12-28T11:52:48Z"
   }
 }
