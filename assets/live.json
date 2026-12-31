@@ -1,15 +1,10 @@
 {
-  "live": {
+  "live": null,
+  "latest": {
     "id": "XMTgYt6JSKA",
     "title": "Morning Dew",
     "by": "",
-    "thumb": "https://i.ytimg.com/vi/XMTgYt6JSKA/maxresdefault_live.jpg"
-  },
-  "latest": {
-    "id": "es3P5XNCtMQ",
-    "title": "Lunch Hour Service",
-    "by": "Apostle Dr. Michael Kimuli",
-    "thumb": "https://i.ytimg.com/vi/es3P5XNCtMQ/maxresdefault.jpg",
-    "date": "2026-12-30T10:59:30Z"
+    "thumb": "https://i.ytimg.com/vi/XMTgYt6JSKA/maxresdefault.jpg",
+    "date": "2026-12-31T03:03:58Z"
   }
 }
